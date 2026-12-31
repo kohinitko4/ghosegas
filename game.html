@@ -2,21 +2,34 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Гусак на Газу — Geometry Dash</title>
     <!-- Шрифти -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        /* Базові стилі-фолбеки, щоб гра не розсипалась навіть без CDN */
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Fredoka', 'Inter', sans-serif;
+            font-family: 'Fredoka', 'Inter', system-ui, sans-serif;
             touch-action: manipulation;
             overflow: hidden;
             user-select: none;
             -webkit-user-select: none;
             background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #fff;
+            margin: 0;
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
         }
+        button { font-family: inherit; }
+        .hidden { display: none !important; }
 
         .game-btn {
             transition: all 0.1s ease;
@@ -54,7 +67,7 @@
     <!-- Верхня панель -->
     <div class="w-full max-w-5xl flex justify-between items-center mb-2 px-1 gap-2">
         <div class="flex items-center gap-2">
-            <button id="menuBtn" class="game-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl px-3 py-1.5 text-sm font-bold flex items-center gap-1 cursor-pointer">
+            <button id="menuBtn" type="button" class="game-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl px-3 py-1.5 text-sm font-bold flex items-center gap-1 cursor-pointer">
                 <span>🏠</span> <span class="hidden sm:inline">Меню</span>
             </button>
             <div class="bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-2">
@@ -63,7 +76,7 @@
             </div>
         </div>
 
-        <!-- Прогрес-бар рівня (як у Geometry Dash) -->
+        <!-- Прогрес-бар рівня -->
         <div id="progressWrapper" class="flex-1 max-w-xs sm:max-w-md mx-2 hidden">
             <div class="flex justify-between text-[10px] sm:text-xs font-bold mb-0.5 text-slate-300">
                 <span>ПРОГРЕС</span>
@@ -81,7 +94,7 @@
     </div>
 
     <!-- Ігровий контейнер з Canvas -->
-    <div id="gameContainer" class="relative w-full max-w-5xl flex-1 max-h-[540px] bg-slate-950 rounded-3xl shadow-2xl border-4 border-slate-700/80 overflow-hidden">
+    <div id="gameContainer" class="relative w-full max-w-5xl flex-1 max-h-[540px] min-h-[300px] bg-slate-950 rounded-3xl shadow-2xl border-4 border-slate-700/80 overflow-hidden">
         <canvas id="gameCanvas"></canvas>
 
         <!-- ГОЛОВНЕ МЕНЮ ТА ВИБІР РІВНІВ -->
@@ -94,61 +107,49 @@
 
             <!-- Картки рівнів -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full max-w-4xl mb-5">
-                <div class="bg-gradient-to-br from-emerald-600/90 to-teal-800/90 border-2 border-emerald-400 rounded-2xl p-3 sm:p-4 text-left flex flex-col justify-between gap-2">
-                    <button data-level="0" class="level-select-btn game-btn hover:from-emerald-500 rounded-xl p-2 text-left cursor-pointer">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="text-xs font-black bg-emerald-950/60 text-emerald-300 px-2 py-0.5 rounded-md">ЛЕГКИЙ</span>
-                            <span class="text-xl">🌱</span>
-                        </div>
-                        <div class="font-extrabold text-lg">1. Старт на Фермі</div>
-                        <div class="text-xs text-emerald-100/90 mt-0.5">Шипи, перші батути та спокійний темп для розігріву.</div>
-                        <div class="text-[11px] text-emerald-200/80 mt-1.5">🎵 1663998_A-Case-Too-Disturbing</div>
-                    </button>
-                </div>
+                <button data-level="0" type="button" class="level-select-btn game-btn bg-gradient-to-br from-emerald-600/90 to-teal-800/90 hover:from-emerald-500 border-2 border-emerald-400 rounded-2xl p-3 sm:p-4 text-left cursor-pointer">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs font-black bg-emerald-950/60 text-emerald-300 px-2 py-0.5 rounded-md">ЛЕГКИЙ</span>
+                        <span class="text-xl">🌱</span>
+                    </div>
+                    <div class="font-extrabold text-lg">1. Старт на Фермі</div>
+                    <div class="text-xs text-emerald-100/90 mt-0.5">Шипи, перші батути та спокійний темп для розігріву.</div>
+                </button>
 
-                <div class="bg-gradient-to-br from-sky-600/90 to-indigo-800/90 border-2 border-sky-400 rounded-2xl p-3 sm:p-4 text-left flex flex-col justify-between gap-2">
-                    <button data-level="1" class="level-select-btn game-btn hover:from-sky-500 rounded-xl p-2 text-left cursor-pointer">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="text-xs font-black bg-sky-950/60 text-sky-300 px-2 py-0.5 rounded-md">СЕРЕДНІЙ</span>
-                            <span class="text-xl">🏙️</span>
-                        </div>
-                        <div class="font-extrabold text-lg">2. Міський Драйв</div>
-                        <div class="text-xs text-sky-100/90 mt-0.5">Блоки, серії стрибків і комбінації з батутами.</div>
-                        <div class="text-[11px] text-sky-200/80 mt-1.5">🎵 1664024_NEED-FOR-SPEED</div>
-                    </button>
-                </div>
+                <button data-level="1" type="button" class="level-select-btn game-btn bg-gradient-to-br from-sky-600/90 to-indigo-800/90 hover:from-sky-500 border-2 border-sky-400 rounded-2xl p-3 sm:p-4 text-left cursor-pointer">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs font-black bg-sky-950/60 text-sky-300 px-2 py-0.5 rounded-md">СЕРЕДНІЙ</span>
+                        <span class="text-xl">🏙️</span>
+                    </div>
+                    <div class="font-extrabold text-lg">2. Міський Драйв</div>
+                    <div class="text-xs text-sky-100/90 mt-0.5">Блоки, серії стрибків і комбінації з батутами.</div>
+                </button>
 
-                <div class="bg-gradient-to-br from-fuchsia-600/90 to-purple-900/90 border-2 border-fuchsia-400 rounded-2xl p-3 sm:p-4 text-left flex flex-col justify-between gap-2">
-                    <button data-level="2" class="level-select-btn game-btn hover:from-fuchsia-500 rounded-xl p-2 text-left cursor-pointer">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="text-xs font-black bg-fuchsia-950/60 text-fuchsia-300 px-2 py-0.5 rounded-md">СКЛАДНИЙ</span>
-                            <span class="text-xl">🔥</span>
-                        </div>
-                        <div class="font-extrabold text-lg">3. Неоновий ГАЗ</div>
-                        <div class="text-xs text-fuchsia-100/90 mt-0.5">Висока швидкість, платформи та точний таймінг.</div>
-                        <div class="text-[11px] text-fuchsia-200/80 mt-1.5">🎵 1663472_GS2CoG-The-Cults-Base</div>
-                    </button>
-                </div>
+                <button data-level="2" type="button" class="level-select-btn game-btn bg-gradient-to-br from-fuchsia-600/90 to-purple-900/90 hover:from-fuchsia-500 border-2 border-fuchsia-400 rounded-2xl p-3 sm:p-4 text-left cursor-pointer">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs font-black bg-fuchsia-950/60 text-fuchsia-300 px-2 py-0.5 rounded-md">СКЛАДНИЙ</span>
+                        <span class="text-xl">🔥</span>
+                    </div>
+                    <div class="font-extrabold text-lg">3. Неоновий ГАЗ</div>
+                    <div class="text-xs text-fuchsia-100/90 mt-0.5">Висока швидкість, платформи та точний таймінг.</div>
+                </button>
 
-                <div class="bg-gradient-to-br from-amber-600/90 to-orange-900/90 border-2 border-amber-400 rounded-2xl p-3 sm:p-4 text-left flex flex-col justify-between gap-2">
-                    <button data-level="3" class="level-select-btn game-btn hover:from-amber-500 rounded-xl p-2 text-left cursor-pointer">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="text-xs font-black bg-amber-950/60 text-amber-300 px-2 py-0.5 rounded-md">НЕМОЖЛИВИЙ</span>
-                            <span class="text-xl">🏁</span>
-                        </div>
-                        <div class="font-extrabold text-lg">4. Фінальний хід</div>
-                        <div class="text-xs text-amber-100/90 mt-0.5">Не здавайся</div>
-                        <div class="text-[11px] text-amber-200/80 mt-1.5">🎵 1664293_One-Way-Ride</div>
-                    </button>
-                </div>
+                <button data-level="3" type="button" class="level-select-btn game-btn bg-gradient-to-br from-amber-600/90 to-orange-900/90 hover:from-amber-500 border-2 border-amber-400 rounded-2xl p-3 sm:p-4 text-left cursor-pointer">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs font-black bg-amber-950/60 text-amber-300 px-2 py-0.5 rounded-md">НЕМОЖЛИВИЙ</span>
+                        <span class="text-xl">🏁</span>
+                    </div>
+                    <div class="font-extrabold text-lg">4. Фінальний хід</div>
+                    <div class="text-xs text-amber-100/90 mt-0.5">Не здавайся</div>
+                </button>
             </div>
 
             <!-- Редактор та власний рівень -->
             <div class="flex flex-wrap justify-center gap-3 w-full max-w-2xl">
-                <button id="playCustomBtn" class="game-btn flex-1 min-w-[200px] bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black py-3 px-5 rounded-2xl border-2 border-amber-200 cursor-pointer flex items-center justify-center gap-2">
+                <button id="playCustomBtn" type="button" class="game-btn flex-1 min-w-[200px] bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black py-3 px-5 rounded-2xl border-2 border-amber-200 cursor-pointer flex items-center justify-center gap-2">
                     <span>⭐</span> <span>Мій рівень</span>
                 </button>
-                <button id="openEditorBtn" class="game-btn flex-1 min-w-[200px] bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-black py-3 px-5 rounded-2xl border-2 border-sky-200 cursor-pointer flex items-center justify-center gap-2">
+                <button id="openEditorBtn" type="button" class="game-btn flex-1 min-w-[200px] bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-black py-3 px-5 rounded-2xl border-2 border-sky-200 cursor-pointer flex items-center justify-center gap-2">
                     <span>🛠️</span> <span>Редактор</span>
                 </button>
             </div>
@@ -160,10 +161,10 @@
             <h2 class="text-3xl sm:text-4xl font-black text-amber-300 mb-1">РІВЕНЬ ПРОЙДЕНО!</h2>
             <p class="text-sm text-slate-300 mb-5">Гусак долетів до фінішу без єдиного краху.</p>
             <div class="flex gap-3">
-                <button id="winRestartBtn" class="game-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-5 py-2.5 rounded-xl border-2 border-emerald-200 cursor-pointer">
+                <button id="winRestartBtn" type="button" class="game-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-5 py-2.5 rounded-xl border-2 border-emerald-200 cursor-pointer">
                     🔄 Ще раз
                 </button>
-                <button id="winMenuBtn" class="game-btn bg-slate-700 hover:bg-slate-600 text-white font-extrabold px-5 py-2.5 rounded-xl border-2 border-slate-500 cursor-pointer">
+                <button id="winMenuBtn" type="button" class="game-btn bg-slate-700 hover:bg-slate-600 text-white font-extrabold px-5 py-2.5 rounded-xl border-2 border-slate-500 cursor-pointer">
                     🏠 Меню
                 </button>
             </div>
@@ -180,102 +181,41 @@
 
     <!-- КЕРУВАННЯ ПІД ЧАС ГРИ -->
     <div id="playControls" class="w-full max-w-5xl mt-2 flex justify-center items-center gap-3 hidden">
-        <button id="restartBtn" class="game-btn bg-slate-700 hover:bg-slate-600 border-2 border-slate-500 text-white font-extrabold px-4 py-2.5 rounded-xl text-sm sm:text-base cursor-pointer flex items-center gap-1.5">
+        <button id="restartBtn" type="button" class="game-btn bg-slate-700 hover:bg-slate-600 border-2 border-slate-500 text-white font-extrabold px-4 py-2.5 rounded-xl text-sm sm:text-base cursor-pointer flex items-center gap-1.5">
             <span>🔄</span> <span class="hidden sm:inline">Рестарт</span>
         </button>
-        <button id="jumpBtn" class="game-btn flex-1 max-w-xs bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 border-2 border-emerald-200 text-slate-950 font-black px-6 py-2.5 rounded-xl text-base sm:text-lg cursor-pointer">
+        <button id="jumpBtn" type="button" class="game-btn flex-1 max-w-xs bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 border-2 border-emerald-200 text-slate-950 font-black px-6 py-2.5 rounded-xl text-base sm:text-lg cursor-pointer">
             ⬆️ СТРИБОК
         </button>
-        <button id="honkBtn" class="game-btn bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 border-2 border-amber-200 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-sm sm:text-base cursor-pointer flex items-center gap-1.5">
+        <button id="honkBtn" type="button" class="game-btn bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 border-2 border-amber-200 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-sm sm:text-base cursor-pointer flex items-center gap-1.5">
             <span>📢</span> <span class="hidden sm:inline">ГОГО</span>
         </button>
     </div>
 
     <!-- ПАНЕЛЬ РЕДАКТОРА РІВНІВ -->
     <div id="editorControls" class="w-full max-w-5xl mt-2 bg-slate-800/90 border border-slate-700 rounded-2xl p-2 flex flex-wrap justify-between items-center gap-2 hidden">
-        <!-- Інструменти -->
         <div class="flex flex-wrap items-center gap-1.5">
-            <button data-tool="spike" class="tool-btn active game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
-                🔺 Шип
-            </button>
-            <button data-tool="block" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
-                ⬛ Блок
-            </button>
-            <button data-tool="pad" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
-                🟡 Батут
-            </button>
-            <button data-tool="finish" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
-                🏁 Фініш
-            </button>
-            <button data-tool="color" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
-                🎨 Колір
-            </button>
-            <button data-tool="erase" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
-                🧽 Гумка
-            </button>
-            <button data-tool="select" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
-                🖱️ Вибір
-            </button>
+            <button data-tool="spike" type="button" class="tool-btn active game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">🔺 Шип</button>
+            <button data-tool="block" type="button" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">⬛ Блок</button>
+            <button data-tool="pad" type="button" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">🟡 Батут</button>
+            <button data-tool="finish" type="button" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">🏁 Фініш</button>
+            <button data-tool="color" type="button" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">🎨 Колір</button>
+            <button data-tool="erase" type="button" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">🧽 Гумка</button>
+            <button data-tool="select" type="button" class="tool-btn game-btn bg-slate-700 border-2 border-slate-500 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">🖱️ Вибір</button>
         </div>
 
-        <!-- Навігація та дії -->
         <div class="flex flex-wrap items-center gap-1.5">
-            <button id="scrollLeftBtn" class="game-btn bg-slate-700 hover:bg-slate-600 border border-slate-500 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Вліво">
-                ⬅️
-            </button>
-            <button id="scrollRightBtn" class="game-btn bg-slate-700 hover:bg-slate-600 border border-slate-500 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Вправо">
-                ➡️
-            </button>
-            <button id="settingsEditorBtn" class="game-btn bg-amber-500 hover:bg-amber-400 text-slate-950 border border-amber-200 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Налаштування рівня">
-                ⚙️
-            </button>
-            <button id="saveEditorBtn" class="game-btn bg-sky-600 hover:bg-sky-500 border border-sky-400 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Зберегти">
-                💾
-            </button>
-            <button id="exportLvlBtn" class="game-btn bg-indigo-600 hover:bg-indigo-500 border border-indigo-400 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Експорт .lvl">
-                ⬇️ .lvl
-            </button>
-            <button id="importLvlBtn" class="game-btn bg-violet-600 hover:bg-violet-500 border border-violet-400 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Імпорт .lvl">
-                📂 .lvl
-            </button>
+            <button id="scrollLeftBtn" type="button" class="game-btn bg-slate-700 hover:bg-slate-600 border border-slate-500 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Вліво">⬅️</button>
+            <button id="scrollRightBtn" type="button" class="game-btn bg-slate-700 hover:bg-slate-600 border border-slate-500 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Вправо">➡️</button>
+            <button id="settingsEditorBtn" type="button" class="game-btn bg-amber-500 hover:bg-amber-400 text-slate-950 border border-amber-200 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Налаштування рівня">⚙️</button>
+            <button id="saveEditorBtn" type="button" class="game-btn bg-sky-600 hover:bg-sky-500 border border-sky-400 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Зберегти">💾</button>
+            <button id="exportLvlBtn" type="button" class="game-btn bg-indigo-600 hover:bg-indigo-500 border border-indigo-400 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Експорт .lvl">⬇️ .lvl</button>
+            <button id="importLvlBtn" type="button" class="game-btn bg-violet-600 hover:bg-violet-500 border border-violet-400 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Імпорт .lvl">📂 .lvl</button>
             <input id="importLvlInput" type="file" accept=".lvl,.json" class="hidden">
-            <button id="clearEditorBtn" class="game-btn bg-red-600 hover:bg-red-500 border border-red-400 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Очистити рівень">
-                🗑️
-            </button>
-            <button id="genEasyBtn" class="game-btn bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 border border-fuchsia-300 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="ШІ-генератор рівня та музики">
-                ✨ Ген ШІ
-            </button>
-            <span id="editorDifficultyBadge" class="bg-slate-950/80 border border-amber-400/60 text-amber-300 rounded-xl px-2.5 py-1.5 text-xs font-black">
-                Складність: Авто
-            </span>
-            <button id="testEditorBtn" class="game-btn bg-emerald-500 hover:bg-emerald-400 border border-emerald-200 text-slate-950 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-extrabold cursor-pointer">
-                ▶️ Тест
-            </button>
-        </div>
-    </div>
-
-    <!-- Промпт-бокс ШІ для генерації рівня, музики та складності -->
-    <div id="aiGeneratorModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-40 hidden fade-in">
-        <div class="bg-slate-900 border-2 border-fuchsia-400/80 rounded-2xl p-6 max-w-lg w-full text-left shadow-2xl">
-            <div class="flex items-center justify-between mb-3">
-                <h3 class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-300 to-sky-300">
-                    ✨ ШІ-генератор рівня та музики
-                </h3>
-                <button id="closeAiModalBtn" type="button" class="text-slate-400 hover:text-white font-bold text-lg cursor-pointer">✕</button>
-            </div>
-            <p class="text-xs text-slate-300 mb-3">
-                Опиши рівень — ШІ підбере назву, складність, колір, швидкість, мелодію/пісню та синхронізує перешкоди під біт.
-            </p>
-            <textarea id="aiPromptInput" rows="3" placeholder="Наприклад: Неоновий кібер-дрифт у стилі synthwave, дуже швидкий, багато батутів і складні стрибки..." class="w-full bg-slate-950 border border-slate-700 focus:border-fuchsia-400 rounded-xl p-3 text-sm text-white outline-none mb-3"></textarea>
-            <div id="aiGenStatus" class="text-xs text-amber-300 mb-4 min-h-[1.25rem]"></div>
-            <div class="flex justify-end gap-3">
-                <button id="cancelAiGenBtn" type="button" class="game-btn bg-slate-700 hover:bg-slate-600 text-white font-bold py-2.5 px-4 rounded-xl border border-slate-500 cursor-pointer">
-                    Скасувати
-                </button>
-                <button id="submitAiGenBtn" type="button" class="game-btn bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black py-2.5 px-5 rounded-xl border border-emerald-200 cursor-pointer">
-                    🚀 Згенерувати
-                </button>
-            </div>
+            <button id="clearEditorBtn" type="button" class="game-btn bg-red-600 hover:bg-red-500 border border-red-400 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="Очистити рівень">🗑️</button>
+            <button id="genEasyBtn" type="button" class="game-btn bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 border border-fuchsia-300 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer" title="ШІ-генератор рівня">✨ Ген ШІ</button>
+            <span id="editorDifficultyBadge" class="bg-slate-950/80 border border-amber-400/60 text-amber-300 rounded-xl px-2.5 py-1.5 text-xs font-black">Складність: Авто</span>
+            <button id="testEditorBtn" type="button" class="game-btn bg-emerald-500 hover:bg-emerald-400 border border-emerald-200 text-slate-950 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-extrabold cursor-pointer">▶️ Тест</button>
         </div>
     </div>
 
@@ -300,12 +240,8 @@
             </label>
         </div>
         <div class="flex items-center gap-2">
-            <button id="deleteSelectedObjBtn" type="button" class="game-btn bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg border border-red-400 cursor-pointer">
-                🗑️ Видалити об'єкт (Del)
-            </button>
-            <button id="deselectObjBtn" type="button" class="game-btn bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-slate-500 cursor-pointer">
-                Зняти вибір
-            </button>
+            <button id="deleteSelectedObjBtn" type="button" class="game-btn bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg border border-red-400 cursor-pointer">🗑️ Видалити (Del)</button>
+            <button id="deselectObjBtn" type="button" class="game-btn bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-slate-500 cursor-pointer">Зняти вибір</button>
         </div>
     </div>
 
@@ -316,17 +252,44 @@
             <h3 class="text-xl font-extrabold text-white mb-1">Очистити рівень?</h3>
             <p class="text-sm text-slate-300 mb-5">Жоден об'єкт не вибрано. Усі поточні об'єкти рівня буде видалено — ви впевнені?</p>
             <div class="flex gap-3 justify-center">
-                <button id="cancelClearBtn" type="button" class="game-btn flex-1 bg-slate-600 hover:bg-slate-500 text-white font-bold py-2.5 px-4 rounded-xl border border-slate-400 cursor-pointer">
-                    Скасувати
-                </button>
-                <button id="confirmClearBtn" type="button" class="game-btn flex-1 bg-red-600 hover:bg-red-500 text-white font-extrabold py-2.5 px-4 rounded-xl border border-red-300 cursor-pointer">
-                    Так, очистити
-                </button>
+                <button id="cancelClearBtn" type="button" class="game-btn flex-1 bg-slate-600 hover:bg-slate-500 text-white font-bold py-2.5 px-4 rounded-xl border border-slate-400 cursor-pointer">Скасувати</button>
+                <button id="confirmClearBtn" type="button" class="game-btn flex-1 bg-red-600 hover:bg-red-500 text-white font-extrabold py-2.5 px-4 rounded-xl border border-red-300 cursor-pointer">Так, очистити</button>
             </div>
         </div>
     </div>
 
-    <!-- Модальне вікно вибору кольору для тригера "Колір" -->
+    <!-- Модальне вікно попередження перед тестуванням -->
+    <div id="testWarningModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-40 hidden fade-in">
+        <div class="bg-slate-800 border-2 border-amber-400/80 rounded-2xl p-6 max-w-md w-full text-center shadow-2xl">
+            <div class="text-4xl mb-2">🛡️</div>
+            <h3 id="testWarningTitle" class="text-xl font-extrabold text-amber-300 mb-2">Увага перед тестом!</h3>
+            <p id="testWarningText" class="text-sm text-slate-200 mb-5">Збережи рівень перед тестом, щоб не втратити прогрес при випадковому закритті браузера.</p>
+            <div class="flex flex-col sm:flex-row gap-2 justify-center">
+                <button id="cancelTestBtn" type="button" class="game-btn bg-slate-600 hover:bg-slate-500 text-white font-bold py-2.5 px-4 rounded-xl border border-slate-400 cursor-pointer">Скасувати</button>
+                <button id="testWithoutSaveBtn" type="button" class="game-btn bg-orange-600 hover:bg-orange-500 text-white font-bold py-2.5 px-4 rounded-xl border border-orange-300 cursor-pointer">▶️ Без збереження</button>
+                <button id="saveAndTestBtn" type="button" class="game-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 px-4 rounded-xl border border-emerald-200 cursor-pointer">💾 Зберегти і тест</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Промпт-бокс ШІ -->
+    <div id="aiGeneratorModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-40 hidden fade-in">
+        <div class="bg-slate-900 border-2 border-fuchsia-400/80 rounded-2xl p-6 max-w-lg w-full text-left shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-300 to-sky-300">✨ ШІ-генератор рівня та музики</h3>
+                <button id="closeAiModalBtn" type="button" class="text-slate-400 hover:text-white font-bold text-lg cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-slate-300 mb-3">Опиши рівень — ШІ підбере назву, складність, колір, швидкість, мелодію та синхронізує перешкоди.</p>
+            <textarea id="aiPromptInput" rows="3" placeholder="Наприклад: Неоновий кібер-дрифт, швидкий, багато батутів..." class="w-full bg-slate-950 border border-slate-700 focus:border-fuchsia-400 rounded-xl p-3 text-sm text-white outline-none mb-3"></textarea>
+            <div id="aiGenStatus" class="text-xs text-amber-300 mb-4 min-h-[1.25rem]"></div>
+            <div class="flex justify-end gap-3">
+                <button id="cancelAiGenBtn" type="button" class="game-btn bg-slate-700 hover:bg-slate-600 text-white font-bold py-2.5 px-4 rounded-xl border border-slate-500 cursor-pointer">Скасувати</button>
+                <button id="submitAiGenBtn" type="button" class="game-btn bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black py-2.5 px-5 rounded-xl border border-emerald-200 cursor-pointer">🚀 Згенерувати</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка тригера кольору -->
     <div id="colorTriggerModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-40 hidden fade-in">
         <div class="bg-slate-800 border-2 border-amber-400/80 rounded-2xl p-6 max-w-sm w-full text-center shadow-2xl">
             <div class="text-4xl mb-2">🎨</div>
@@ -334,30 +297,24 @@
             <p class="text-sm text-slate-300 mb-4">На який колір фону замінити при проходженні?</p>
             <input id="colorTriggerPicker" type="color" value="#ec4899" class="w-full h-12 rounded-xl cursor-pointer bg-slate-900 border border-slate-600 p-1 mb-5">
             <div class="flex gap-3 justify-center">
-                <button id="cancelColorTriggerBtn" class="game-btn flex-1 bg-slate-600 hover:bg-slate-500 text-white font-bold py-2.5 px-4 rounded-xl border border-slate-400 cursor-pointer">
-                    Скасувати
-                </button>
-                <button id="confirmColorTriggerBtn" class="game-btn flex-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl border border-amber-200 cursor-pointer">
-                    Поставити
-                </button>
+                <button id="cancelColorTriggerBtn" type="button" class="game-btn flex-1 bg-slate-600 hover:bg-slate-500 text-white font-bold py-2.5 px-4 rounded-xl border border-slate-400 cursor-pointer">Скасувати</button>
+                <button id="confirmColorTriggerBtn" type="button" class="game-btn flex-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl border border-amber-200 cursor-pointer">Поставити</button>
             </div>
         </div>
     </div>
 
-    <!-- Модальне вікно налаштувань власного рівня -->
+    <!-- Модалка налаштувань рівня -->
     <div id="levelSettingsModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-40 hidden fade-in">
         <div class="bg-slate-800 border-2 border-sky-400/80 rounded-2xl p-6 max-w-md w-full text-left shadow-2xl">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-xl font-extrabold text-white">⚙️ Налаштування рівня</h3>
-                <button id="closeSettingsBtn" class="text-slate-400 hover:text-white font-bold text-lg cursor-pointer">✕</button>
+                <button id="closeSettingsBtn" type="button" class="text-slate-400 hover:text-white font-bold text-lg cursor-pointer">✕</button>
             </div>
-
             <div class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1">Початковий колір фону</label>
                     <input id="settingBgColor" type="color" value="#064e3b" class="w-full h-11 rounded-xl cursor-pointer bg-slate-900 border border-slate-600 p-1">
                 </div>
-
                 <div>
                     <div class="flex justify-between text-xs font-bold text-slate-300 mb-1">
                         <span>Швидкість руху</span>
@@ -365,50 +322,51 @@
                     </div>
                     <input id="settingSpeed" type="range" min="180" max="460" step="10" value="260" class="w-full accent-amber-400 cursor-pointer">
                 </div>
-
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1">Музика (Newgrounds)</label>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Музика</label>
                     <select id="settingMusic" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-sm text-white font-semibold"></select>
                     <div class="mt-2 flex items-center gap-2">
-                        <button id="uploadCustomAudioBtn" type="button" class="game-btn bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-indigo-400 cursor-pointer">
-                            🎵 Завантажити свої аудіо
-                        </button>
+                        <button id="uploadCustomAudioBtn" type="button" class="game-btn bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-indigo-400 cursor-pointer">🎵 Своє аудіо</button>
                         <input id="customAudioInput" type="file" accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/aac,audio/flac" multiple class="hidden">
                         <span id="customAudioStatus" class="text-[11px] text-slate-400">Фолбек-синтезатор активний</span>
                     </div>
                 </div>
             </div>
-
             <div class="flex gap-3 justify-end mt-6">
-                <button id="saveSettingsBtn" class="game-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-2.5 px-5 rounded-xl border border-emerald-200 cursor-pointer">
-                    Зберегти
-                </button>
+                <button id="saveSettingsBtn" type="button" class="game-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-2.5 px-5 rounded-xl border border-emerald-200 cursor-pointer">Зберегти</button>
             </div>
         </div>
     </div>
 
     <script>
-        /**
-         * ГУСАК НА ГАЗУ — GEOMETRY DASH EDITION
-         * Фіксовані унікальні рівні + вбудований редактор рівнів на сітці.
-         */
-
         const TILE = 48;
 
-        // --- Звуковий рушій (Web Audio API) ---
+        // Безпечне сховище (працює навіть в iframe / GDevelop WebView)
+        const memoryStorage = {};
+        const safeStorage = {
+            get(key) {
+                try { return localStorage.getItem(key); } catch (e) { return memoryStorage[key] || null; }
+            },
+            set(key, val) {
+                try { localStorage.setItem(key, val); } catch (e) { memoryStorage[key] = String(val); }
+            }
+        };
+
+        // --- Звуковий рушій ---
         const AudioSys = {
             ctx: null,
             init() {
-                if (!this.ctx) {
-                    const AudioContext = window.AudioContext || window.webkitAudioContext;
-                    this.ctx = new AudioContext();
-                }
-                if (this.ctx.state === 'suspended') this.ctx.resume();
+                try {
+                    if (!this.ctx) {
+                        const AudioContext = window.AudioContext || window.webkitAudioContext;
+                        if (AudioContext) this.ctx = new AudioContext();
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+                } catch (e) {}
             },
             playJump() {
                 if (!this.ctx) return;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
+                const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(240, this.ctx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(520, this.ctx.currentTime + 0.12);
@@ -419,8 +377,7 @@
             },
             playPad() {
                 if (!this.ctx) return;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
+                const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(320, this.ctx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.2);
@@ -431,8 +388,7 @@
             },
             playCrash() {
                 if (!this.ctx) return;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
+                const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
                 osc.type = 'sawtooth';
                 osc.frequency.setValueAtTime(160, this.ctx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(35, this.ctx.currentTime + 0.25);
@@ -444,8 +400,7 @@
             playWin() {
                 if (!this.ctx) return;
                 [523, 659, 784, 1046].forEach((freq, i) => {
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
+                    const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
                     osc.type = 'triangle';
                     osc.frequency.setValueAtTime(freq, this.ctx.currentTime + i * 0.09);
                     gain.gain.setValueAtTime(0.14, this.ctx.currentTime + i * 0.09);
@@ -459,8 +414,7 @@
                 if (!this.ctx) return;
                 const now = this.ctx.currentTime;
                 [0, 0.13].forEach(offset => {
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
+                    const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
                     osc.type = 'sawtooth';
                     osc.frequency.setValueAtTime(380, now + offset);
                     osc.frequency.linearRampToValueAtTime(490, now + offset + 0.05);
@@ -473,14 +427,12 @@
             }
         };
 
-        // --- Музичний плеєр ---
         const NG_TRACKS = [
-            { id: 'track_1', title: '1663998_A-Case-Too-Disturbing-YouT.mp3', url: '', tempo: 124, notes: [261.63, 293.66, 311.13, 392.0, 311.13, 293.66, 261.63, 220.0] },
+            { id: 'track_1', title: '1663998_A-Case-Too-Disturbing.mp3', url: '', tempo: 124, notes: [261.63, 293.66, 311.13, 392.0, 311.13, 293.66, 261.63, 220.0] },
             { id: 'track_2', title: '1664024_NEED-FOR-SPEED.mp3', url: '', tempo: 162, notes: [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 783.99] },
-            { id: 'track_3', title: '1663472_GS2CoG-The-Cults-Base-of-O.mp3', url: '', tempo: 108, notes: [146.83, 174.61, 220.0, 174.61, 130.81, 174.61, 196.0, 146.83] },
+            { id: 'track_3', title: '1663472_GS2CoG-Cults-Base.mp3', url: '', tempo: 108, notes: [146.83, 174.61, 220.0, 174.61, 130.81, 174.61, 196.0, 146.83] },
             { id: 'track_4', title: '1664293_One-Way-Ride.mp3', url: '', tempo: 138, notes: [329.63, 392.0, 493.88, 659.25, 587.33, 493.88, 392.0, 329.63] }
         ];
-
         const LEVEL_MUSIC_MAP = ['track_1', 'track_2', 'track_3', 'track_4'];
 
         const MusicSys = {
@@ -492,134 +444,86 @@
                 const track = NG_TRACKS.find(t => t.id === trackId) || NG_TRACKS[0];
                 this.stop();
                 this.currentTrackId = track.id;
-                if (!track.url) {
-                    this.startSynthFallback(track);
-                    return;
-                }
-                this.audio.loop = true;
-                this.audio.volume = 0.45;
-                this.audio.src = track.url;
-                this.audio.play().catch(() => {
-                    this.startSynthFallback(track);
-                });
+                if (!track.url) { this.startSynthFallback(track); return; }
+                this.audio.loop = true; this.audio.volume = 0.45; this.audio.src = track.url;
+                this.audio.play().catch(() => this.startSynthFallback(track));
             },
             startSynthFallback(track) {
                 AudioSys.init();
                 if (!AudioSys.ctx) return;
                 const notes = track.notes || [261.63, 329.63, 392.0, 523.25];
-                const tempo = track.tempo || 128;
-                const stepMs = Math.max(90, Math.floor((60 / tempo) * 500));
+                const stepMs = Math.max(90, Math.floor((60 / (track.tempo || 128)) * 500));
                 this.synthStep = 0;
                 this.synthTimer = setInterval(() => {
                     if (!AudioSys.ctx || AudioSys.ctx.state === 'suspended') return;
-                    const osc = AudioSys.ctx.createOscillator();
-                    const gain = AudioSys.ctx.createGain();
+                    const osc = AudioSys.ctx.createOscillator(), gain = AudioSys.ctx.createGain();
                     osc.type = this.currentTrackId === 'track_2' ? 'sawtooth' : (this.currentTrackId === 'track_3' ? 'triangle' : 'square');
                     osc.frequency.setValueAtTime(notes[this.synthStep % notes.length], AudioSys.ctx.currentTime);
                     gain.gain.setValueAtTime(0.035, AudioSys.ctx.currentTime);
                     gain.gain.exponentialRampToValueAtTime(0.001, AudioSys.ctx.currentTime + stepMs / 1000 * 0.85);
-                    osc.connect(gain);
-                    gain.connect(AudioSys.ctx.destination);
-                    osc.start();
-                    osc.stop(AudioSys.ctx.currentTime + stepMs / 1000 * 0.9);
+                    osc.connect(gain); gain.connect(AudioSys.ctx.destination);
+                    osc.start(); osc.stop(AudioSys.ctx.currentTime + stepMs / 1000 * 0.9);
                     this.synthStep++;
                 }, stepMs);
             },
             stop() {
                 this.audio.pause();
-                if (this.synthTimer) {
-                    clearInterval(this.synthTimer);
-                    this.synthTimer = null;
-                }
+                if (this.synthTimer) { clearInterval(this.synthTimer); this.synthTimer = null; }
                 this.currentTrackId = null;
             }
         };
 
-        // --- УНІКАЛЬНІ ВБУДОВАНІ РІВНІ ---
         const LEVELS = [
             {
-                name: '1. Старт на Фермі',
-                speed: 260,
-                musicId: 'track_1',
+                name: '1. Старт на Фермі', speed: 260, musicId: 'track_1',
                 theme: { skyTop: '#064e3b', skyBot: '#10b981', ground: '#0f172a', accent: '#34d399', grid: 'rgba(255,255,255,0.08)' },
                 objects: [
-                    { t: 'spike', x: 10, y: 0 },
-                    { t: 'spike', x: 16, y: 0 }, { t: 'spike', x: 17, y: 0 },
+                    { t: 'spike', x: 10, y: 0 }, { t: 'spike', x: 16, y: 0 }, { t: 'spike', x: 17, y: 0 },
                     { t: 'block', x: 22, y: 0 }, { t: 'block', x: 23, y: 0 }, { t: 'block', x: 24, y: 0 },
-                    { t: 'spike', x: 25, y: 0 },
-                    { t: 'pad', x: 30, y: 0 },
+                    { t: 'spike', x: 25, y: 0 }, { t: 'pad', x: 30, y: 0 },
                     { t: 'spike', x: 32, y: 0 }, { t: 'spike', x: 33, y: 0 }, { t: 'spike', x: 34, y: 0 },
                     { t: 'block', x: 39, y: 0 }, { t: 'block', x: 40, y: 1 }, { t: 'block', x: 41, y: 1 }, { t: 'block', x: 42, y: 1 },
-                    { t: 'pad', x: 46, y: 0 },
-                    { t: 'block', x: 49, y: 2 }, { t: 'block', x: 50, y: 2 }, { t: 'block', x: 51, y: 2 },
-                    { t: 'spike', x: 50, y: 0 }, { t: 'spike', x: 51, y: 0 },
-                    { t: 'spike', x: 56, y: 0 }, { t: 'spike', x: 57, y: 0 },
+                    { t: 'pad', x: 46, y: 0 }, { t: 'block', x: 49, y: 2 }, { t: 'block', x: 50, y: 2 }, { t: 'block', x: 51, y: 2 },
+                    { t: 'spike', x: 50, y: 0 }, { t: 'spike', x: 51, y: 0 }, { t: 'spike', x: 56, y: 0 }, { t: 'spike', x: 57, y: 0 },
                     { t: 'finish', x: 65, y: 0 }
                 ]
             },
             {
-                name: '2. Міський Драйв',
-                speed: 310,
+                name: '2. Міський Драйв', speed: 310,
                 theme: { skyTop: '#0c4a6e', skyBot: '#38bdf8', ground: '#0f172a', accent: '#38bdf8', grid: 'rgba(255,255,255,0.09)' },
                 objects: [
                     { t: 'spike', x: 8, y: 0 }, { t: 'spike', x: 9, y: 0 },
                     { t: 'block', x: 14, y: 0 }, { t: 'block', x: 15, y: 1 }, { t: 'spike', x: 16, y: 0 },
-                    { t: 'pad', x: 20, y: 0 },
-                    { t: 'block', x: 23, y: 2 }, { t: 'block', x: 24, y: 2 }, { t: 'block', x: 25, y: 2 }, { t: 'block', x: 26, y: 2 },
-                    { t: 'spike', x: 29, y: 0 }, { t: 'spike', x: 30, y: 0 },
-                    { t: 'block', x: 32, y: 0 }, { t: 'spike', x: 33, y: 0 }, { t: 'block', x: 34, y: 0 },
-                    { t: 'spike', x: 35, y: 0 }, { t: 'block', x: 36, y: 0 },
-                    { t: 'pad', x: 41, y: 0 },
-                    { t: 'block', x: 44, y: 2 }, { t: 'block', x: 45, y: 2 }, { t: 'block', x: 46, y: 2 },
-                    { t: 'spike', x: 51, y: 0 }, { t: 'spike', x: 52, y: 0 },
-                    { t: 'pad', x: 56, y: 0 }, { t: 'pad', x: 60, y: 0 },
-                    { t: 'block', x: 64, y: 1 }, { t: 'block', x: 65, y: 1 },
-                    { t: 'spike', x: 69, y: 0 },
-                    { t: 'finish', x: 76, y: 0 }
+                    { t: 'pad', x: 20, y: 0 }, { t: 'block', x: 23, y: 2 }, { t: 'block', x: 24, y: 2 }, { t: 'block', x: 25, y: 2 }, { t: 'block', x: 26, y: 2 },
+                    { t: 'spike', x: 29, y: 0 }, { t: 'spike', x: 30, y: 0 }, { t: 'block', x: 32, y: 0 }, { t: 'spike', x: 33, y: 0 },
+                    { t: 'block', x: 34, y: 0 }, { t: 'spike', x: 35, y: 0 }, { t: 'block', x: 36, y: 0 },
+                    { t: 'pad', x: 41, y: 0 }, { t: 'block', x: 44, y: 2 }, { t: 'block', x: 45, y: 2 }, { t: 'block', x: 46, y: 2 },
+                    { t: 'spike', x: 51, y: 0 }, { t: 'spike', x: 52, y: 0 }, { t: 'pad', x: 56, y: 0 }, { t: 'pad', x: 60, y: 0 },
+                    { t: 'block', x: 64, y: 1 }, { t: 'block', x: 65, y: 1 }, { t: 'spike', x: 69, y: 0 }, { t: 'finish', x: 76, y: 0 }
                 ]
             },
             {
-                name: '3. Неоновий ГАЗ',
-                speed: 360,
+                name: '3. Неоновий ГАЗ', speed: 360,
                 theme: { skyTop: '#3b0764', skyBot: '#c026d3', ground: '#09090b', accent: '#f0abfc', grid: 'rgba(240,171,252,0.12)' },
                 objects: [
-                    { t: 'spike', x: 8, y: 0 }, { t: 'spike', x: 9, y: 0 },
-                    { t: 'pad', x: 14, y: 0 },
-                    { t: 'spike', x: 17, y: 0 }, { t: 'spike', x: 18, y: 0 },
-                    { t: 'pad', x: 22, y: 0 },
-                    { t: 'block', x: 26, y: 2 }, { t: 'block', x: 27, y: 2 }, { t: 'block', x: 28, y: 2 },
-                    { t: 'block', x: 29, y: 2 }, { t: 'block', x: 30, y: 2 }, { t: 'block', x: 31, y: 2 },
-                    { t: 'pad', x: 35, y: 0 },
-                    { t: 'block', x: 39, y: 2 }, { t: 'block', x: 40, y: 2 }, { t: 'block', x: 41, y: 2 }, { t: 'block', x: 42, y: 2 },
-                    { t: 'spike', x: 50, y: 0 },
-                    { t: 'pad', x: 55, y: 0 },
-                    { t: 'spike', x: 58, y: 0 }, { t: 'spike', x: 59, y: 0 },
-                    { t: 'pad', x: 63, y: 0 },
-                    { t: 'block', x: 67, y: 1 }, { t: 'block', x: 68, y: 1 },
-                    { t: 'block', x: 69, y: 1 }, { t: 'block', x: 70, y: 1 },
-                    { t: 'spike', x: 75, y: 0 }, { t: 'spike', x: 76, y: 0 },
-                    { t: 'spike', x: 82, y: 0 },
-                    { t: 'finish', x: 88, y: 0 }
+                    { t: 'spike', x: 8, y: 0 }, { t: 'spike', x: 9, y: 0 }, { t: 'pad', x: 14, y: 0 },
+                    { t: 'spike', x: 17, y: 0 }, { t: 'spike', x: 18, y: 0 }, { t: 'pad', x: 22, y: 0 },
+                    { t: 'block', x: 26, y: 2 }, { t: 'block', x: 27, y: 2 }, { t: 'block', x: 28, y: 2 }, { t: 'block', x: 29, y: 2 }, { t: 'block', x: 30, y: 2 }, { t: 'block', x: 31, y: 2 },
+                    { t: 'pad', x: 35, y: 0 }, { t: 'block', x: 39, y: 2 }, { t: 'block', x: 40, y: 2 }, { t: 'block', x: 41, y: 2 }, { t: 'block', x: 42, y: 2 },
+                    { t: 'spike', x: 50, y: 0 }, { t: 'pad', x: 55, y: 0 }, { t: 'spike', x: 58, y: 0 }, { t: 'spike', x: 59, y: 0 },
+                    { t: 'pad', x: 63, y: 0 }, { t: 'block', x: 67, y: 1 }, { t: 'block', x: 68, y: 1 }, { t: 'block', x: 69, y: 1 }, { t: 'block', x: 70, y: 1 },
+                    { t: 'spike', x: 75, y: 0 }, { t: 'spike', x: 76, y: 0 }, { t: 'spike', x: 82, y: 0 }, { t: 'finish', x: 88, y: 0 }
                 ]
             },
             {
-                name: '4. Фінальний хід',
-                speed: 310,
+                name: '4. Фінальний хід', speed: 310,
                 theme: { skyTop: '#451a03', skyBot: '#f59e0b', ground: '#0f172a', accent: '#fbbf24', grid: 'rgba(251,191,36,0.12)' },
                 objects: [
-                    { t: 'spike', x: 7, y: 0 },
-                    { t: 'block', x: 12, y: 0 },
-                    { t: 'spike', x: 12, y: 1 },
-                    { t: 'pad', x: 17, y: 0 },
-                    { t: 'spike', x: 18, y: 0 }, { t: 'spike', x: 19, y: 0 }, { t: 'spike', x: 20, y: 0 },
-                    { t: 'spike', x: 21, y: 0 }, { t: 'spike', x: 22, y: 0 }, { t: 'spike', x: 23, y: 0 },
-                    { t: 'block', x: 20, y: 2 }, { t: 'block', x: 21, y: 2 }, { t: 'block', x: 22, y: 2 },
-                    { t: 'block', x: 23, y: 2 }, { t: 'block', x: 24, y: 2 },
-                    { t: 'spike', x: 24, y: 3 },
-                    { t: 'spike', x: 31, y: 0 },
-                    { t: 'block', x: 32, y: 0 }, { t: 'block', x: 33, y: 0 }, { t: 'block', x: 34, y: 0 },
-                    { t: 'spike', x: 35, y: 0 },
-                    { t: 'finish', x: 42, y: 0 }
+                    { t: 'spike', x: 7, y: 0 }, { t: 'block', x: 12, y: 0 }, { t: 'spike', x: 12, y: 1 }, { t: 'pad', x: 17, y: 0 },
+                    { t: 'spike', x: 18, y: 0 }, { t: 'spike', x: 19, y: 0 }, { t: 'spike', x: 20, y: 0 }, { t: 'spike', x: 21, y: 0 }, { t: 'spike', x: 22, y: 0 }, { t: 'spike', x: 23, y: 0 },
+                    { t: 'block', x: 20, y: 2 }, { t: 'block', x: 21, y: 2 }, { t: 'block', x: 22, y: 2 }, { t: 'block', x: 23, y: 2 }, { t: 'block', x: 24, y: 2 },
+                    { t: 'spike', x: 24, y: 3 }, { t: 'spike', x: 31, y: 0 }, { t: 'block', x: 32, y: 0 }, { t: 'block', x: 33, y: 0 }, { t: 'block', x: 34, y: 0 },
+                    { t: 'spike', x: 35, y: 0 }, { t: 'finish', x: 42, y: 0 }
                 ]
             }
         ];
@@ -630,22 +534,14 @@
             { t: 'pad', x: 19, y: 0 },
             { t: 'finish', x: 32, y: 0 }
         ];
-        let customObjects = JSON.parse(localStorage.getItem('gooseGDCustom')) || defaultCustom;
+        const savedRaw = safeStorage.get('gooseGDCustom');
+        let customObjects = savedRaw ? JSON.parse(savedRaw) : defaultCustom;
 
-        const defaultCustomSettings = {
-            bgColor: LEVELS[0].theme.skyTop,
-            speed: LEVELS[0].speed,
-            musicId: 'track_1',
-            title: '⭐ Мій рівень',
-            aiDifficulty: ''
-        };
-        let customSettings = {
-            ...defaultCustomSettings,
-            ...(JSON.parse(localStorage.getItem('gooseGDCustomSettings')) || {})
-        };
-        customSettings.musicId = 'track_1';
+        const defaultCustomSettings = { bgColor: LEVELS[0].theme.skyTop, speed: LEVELS[0].speed, musicId: 'track_1', title: '⭐ Мій рівень', aiDifficulty: '' };
+        const savedSettingsRaw = safeStorage.get('gooseGDCustomSettings');
+        let customSettings = { ...defaultCustomSettings, ...(savedSettingsRaw ? JSON.parse(savedSettingsRaw) : {}) };
 
-        // --- Елементи UI ---
+        // UI елементи
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
         const container = document.getElementById('gameContainer');
@@ -662,48 +558,41 @@
         const honkToast = document.getElementById('honkToast');
         const editorToast = document.getElementById('editorToast');
 
-        // --- Стан додатку ---
-        let mode = 'menu'; // 'menu' | 'play' | 'win' | 'editor'
-        let currentLevelObjects = [];
-        let currentTheme = LEVELS[0].theme;
-        let currentSpeed = 360;
-        let isCustomTesting = false;
-        let attempts = 1;
-        let finishX = 60 * TILE;
-        let pendingColorCell = null;
-        let triggeredColors = new Set();
+        // Стан
+        let mode = 'menu', currentLevelObjects = [], currentTheme = LEVELS[0].theme, currentSpeed = 260;
+        let isCustomTesting = false, attempts = 1, finishX = 60 * TILE, pendingColorCell = null, triggeredColors = new Set();
+        let camX = 0, editorCamX = 0, groundY = 0, wheelRot = 0, lastTime = 0, particles = [];
+        let selectedTool = 'spike', editorKeys = {}, selectedObjIndex = -1;
+        let hasUnsavedChanges = false;
+        let lastSavedSnapshot = JSON.stringify(customObjects);
 
-        let camX = 0;
-        let editorCamX = 0;
-        let groundY = 0;
-        let wheelRot = 0;
-        let lastTime = 0;
-        let particles = [];
+        const goose = { x: 0, y: 0, size: TILE - 4, vy: 0, gravity: 1750, jumpForce: -690, padForce: -940, isGrounded: true, rotation: 0 };
 
-        const goose = {
-            x: 0,
-            y: 0,
-            size: TILE - 4,
-            vy: 0,
-            gravity: 1750,
-            jumpForce: -690,
-            padForce: -940,
-            isGrounded: true,
-            rotation: 0
-        };
+        function markUnsaved() { hasUnsavedChanges = true; }
+        function saveCustomLevelState() {
+            safeStorage.set('gooseGDCustom', JSON.stringify(customObjects));
+            safeStorage.set('gooseGDCustomSettings', JSON.stringify(customSettings));
+            lastSavedSnapshot = JSON.stringify(customObjects);
+            hasUnsavedChanges = false;
+        }
+        function isProjectEffectivelyEmpty() {
+            return customObjects.filter(o => o.t !== 'finish').length === 0;
+        }
 
-        let selectedTool = 'spike';
-        let editorKeys = {};
-        let selectedObjIndex = -1;
+        window.addEventListener('beforeunload', (e) => {
+            if ((mode === 'editor' || isCustomTesting) && hasUnsavedChanges) {
+                e.preventDefault();
+                e.returnValue = 'У тебе є незбережені зміни у власному рівні!';
+                return e.returnValue;
+            }
+        });
 
         function resizeCanvas() {
             const rect = container.getBoundingClientRect();
-            canvas.width = rect.width;
-            canvas.height = rect.height;
+            canvas.width = Math.max(300, rect.width);
+            canvas.height = Math.max(240, rect.height);
             groundY = canvas.height - Math.max(64, Math.floor(canvas.height * 0.16));
-            if (mode !== 'play') {
-                goose.y = groundY - goose.size;
-            }
+            if (mode !== 'play') goose.y = groundY - goose.size;
         }
         window.addEventListener('resize', resizeCanvas);
 
@@ -721,20 +610,11 @@
             MusicSys.playTrack(musicId);
 
             const finObj = currentLevelObjects.find(o => o.t === 'finish');
-            if (finObj) {
-                finishX = finObj.x * TILE;
-            } else {
-                const maxX = currentLevelObjects.reduce((m, o) => Math.max(m, o.x), 20);
-                finishX = (maxX + 8) * TILE;
-            }
+            finishX = finObj ? finObj.x * TILE : (currentLevelObjects.reduce((m, o) => Math.max(m, o.x), 20) + 8) * TILE;
 
-            mainMenu.classList.add('hidden');
-            winScreen.classList.add('hidden');
-            editorControls.classList.add('hidden');
-            document.getElementById('objectInspector')?.classList.add('hidden');
-            playControls.classList.remove('hidden');
-            progressWrapper.classList.remove('hidden');
-            attemptsBadge.classList.remove('hidden');
+            mainMenu.classList.add('hidden'); winScreen.classList.add('hidden');
+            editorControls.classList.add('hidden'); document.getElementById('objectInspector')?.classList.add('hidden');
+            playControls.classList.remove('hidden'); progressWrapper.classList.remove('hidden'); attemptsBadge.classList.remove('hidden');
 
             resetRun();
             lastTime = performance.now();
@@ -742,1016 +622,439 @@
         }
 
         function resetRun() {
-            goose.x = 0;
-            goose.y = groundY - goose.size;
-            goose.vy = 0;
-            goose.isGrounded = true;
-            goose.rotation = 0;
-            camX = -TILE * 3;
-            triggeredColors = new Set();
-            particles = [];
-            progressBar.style.width = '0%';
-            progressText.textContent = '0%';
+            goose.x = 0; goose.y = groundY - goose.size; goose.vy = 0; goose.isGrounded = true; goose.rotation = 0;
+            camX = -TILE * 3; triggeredColors = new Set(); particles = [];
+            progressBar.style.width = '0%'; progressText.textContent = '0%';
         }
 
         function openEditor() {
             AudioSys.init();
             mode = 'editor';
             currentTheme = { skyTop: '#0f172a', skyBot: '#1e293b', ground: '#020617', accent: '#38bdf8', grid: 'rgba(255,255,255,0.12)' };
-            levelNameLabel.textContent = '🛠️ Редактор рівня';
-
-            mainMenu.classList.add('hidden');
-            winScreen.classList.add('hidden');
-            playControls.classList.add('hidden');
-            progressWrapper.classList.add('hidden');
-            attemptsBadge.classList.add('hidden');
+            levelNameLabel.textContent = `🛠️ ${customSettings.title || 'Редактор рівня'}`;
+            mainMenu.classList.add('hidden'); winScreen.classList.add('hidden');
+            playControls.classList.add('hidden'); progressWrapper.classList.add('hidden'); attemptsBadge.classList.add('hidden');
             editorControls.classList.remove('hidden');
-            syncObjectInspector();
-
+            syncObjectInspector(); updateEditorDifficultyBadge();
             lastTime = performance.now();
             requestAnimationFrame(loop);
         }
 
         function backToMenu() {
             MusicSys.stop();
-            if (mode === 'play' || mode === 'win') {
-                if (isCustomTesting) {
-                    localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-                    isCustomTesting = false;
-                    openEditor();
-                    showToast(editorToast, 'Повернуто в редактор!');
-                    return;
-                }
+            if ((mode === 'play' || mode === 'win') && isCustomTesting) {
+                isCustomTesting = false; openEditor(); showToast(editorToast, 'Повернуто в редактор!'); return;
             }
-            mode = 'menu';
-            isCustomTesting = false;
-            mainMenu.classList.remove('hidden');
-            winScreen.classList.add('hidden');
-            playControls.classList.add('hidden');
-            editorControls.classList.add('hidden');
+            mode = 'menu'; isCustomTesting = false;
+            mainMenu.classList.remove('hidden'); winScreen.classList.add('hidden');
+            playControls.classList.add('hidden'); editorControls.classList.add('hidden');
             document.getElementById('objectInspector')?.classList.add('hidden');
-            progressWrapper.classList.add('hidden');
-            attemptsBadge.classList.add('hidden');
+            progressWrapper.classList.add('hidden'); attemptsBadge.classList.add('hidden');
             levelNameLabel.textContent = 'Гусак на Газу';
         }
 
         function showToast(el, text) {
+            if (!el) return;
             if (text) el.textContent = text;
             el.style.opacity = '1';
-            setTimeout(() => { el.style.opacity = '0'; }, 900);
+            setTimeout(() => { el.style.opacity = '0'; }, 1000);
         }
 
         function doJump() {
             if (mode !== 'play') return;
             AudioSys.init();
             if (goose.isGrounded) {
-                goose.vy = goose.jumpForce;
-                goose.isGrounded = false;
-                AudioSys.playJump();
-                for (let i = 0; i < 6; i++) {
-                    particles.push({
-                        x: goose.x + 8,
-                        y: goose.y + goose.size,
-                        vx: -80 - Math.random() * 100,
-                        vy: Math.random() * 40 - 20,
-                        r: 4 + Math.random() * 4,
-                        color: '#e2e8f0',
-                        life: 0.35
-                    });
-                }
+                goose.vy = goose.jumpForce; goose.isGrounded = false; AudioSys.playJump();
+                for (let i = 0; i < 6; i++) particles.push({ x: goose.x + 8, y: goose.y + goose.size, vx: -80 - Math.random() * 100, vy: Math.random() * 40 - 20, r: 4 + Math.random() * 4, color: '#e2e8f0', life: 0.35 });
             }
         }
 
         function doHonk() {
-            AudioSys.init();
-            AudioSys.playHonk();
-            honkToast.style.opacity = '1';
-            honkToast.style.transform = 'translate(-50%, -8px) scale(1.08)';
-            setTimeout(() => {
-                honkToast.style.opacity = '0';
-                honkToast.style.transform = 'translate(-50%, 0px) scale(1)';
-            }, 550);
+            AudioSys.init(); AudioSys.playHonk();
+            honkToast.style.opacity = '1'; honkToast.style.transform = 'translate(-50%, -8px) scale(1.08)';
+            setTimeout(() => { honkToast.style.opacity = '0'; honkToast.style.transform = 'translate(-50%, 0px) scale(1)'; }, 550);
         }
 
-        // --- Обробка подій UI ---
         document.querySelectorAll('.level-select-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                const idx = parseInt(btn.dataset.level, 10);
-                const lvl = LEVELS[idx];
-                const trackId = LEVEL_MUSIC_MAP[idx] || lvl.musicId || 'track_1';
-                startLevel(lvl.objects, lvl.name, lvl.theme, lvl.speed, false, trackId);
+                const idx = parseInt(btn.dataset.level, 10), lvl = LEVELS[idx];
+                startLevel(lvl.objects, lvl.name, lvl.theme, lvl.speed, false, LEVEL_MUSIC_MAP[idx] || lvl.musicId || 'track_1');
             });
         });
 
         document.getElementById('playCustomBtn')?.addEventListener('click', () => {
-            const theme = { ...LEVELS[0].theme, skyTop: customSettings.bgColor };
-            const playMusicId = customSettings.musicId || 'track_1';
-            const playTitle = customSettings.title || '⭐ Мій рівень';
-            startLevel(customObjects, playTitle, theme, customSettings.speed, false, playMusicId);
+            startLevel(customObjects, customSettings.title || '⭐ Мій рівень', { ...LEVELS[0].theme, skyTop: customSettings.bgColor }, customSettings.speed, false, customSettings.musicId || 'track_1');
         });
 
         document.getElementById('openEditorBtn').addEventListener('click', openEditor);
         document.getElementById('menuBtn').addEventListener('click', backToMenu);
         document.getElementById('winMenuBtn').addEventListener('click', backToMenu);
-        document.getElementById('winRestartBtn').addEventListener('click', () => {
-            winScreen.classList.add('hidden');
-            attempts = 1;
-            attemptsCount.textContent = attempts;
-            resetRun();
-            mode = 'play';
-            lastTime = performance.now();
-            requestAnimationFrame(loop);
-        });
-
+        document.getElementById('winRestartBtn').addEventListener('click', () => { winScreen.classList.add('hidden'); attempts = 1; attemptsCount.textContent = attempts; resetRun(); mode = 'play'; lastTime = performance.now(); requestAnimationFrame(loop); });
         document.getElementById('jumpBtn').addEventListener('click', doJump);
         document.getElementById('honkBtn').addEventListener('click', doHonk);
-        document.getElementById('restartBtn').addEventListener('click', () => {
-            attempts++;
-            attemptsCount.textContent = attempts;
-            resetRun();
-        });
+        document.getElementById('restartBtn').addEventListener('click', () => { attempts++; attemptsCount.textContent = attempts; resetRun(); });
 
         document.querySelectorAll('.tool-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                selectedTool = btn.dataset.tool;
+                btn.classList.add('active'); selectedTool = btn.dataset.tool;
             });
         });
 
-        document.getElementById('scrollLeftBtn').addEventListener('click', () => {
-            editorCamX = Math.max(-TILE * 2, editorCamX - TILE * 5);
-        });
-        document.getElementById('scrollRightBtn').addEventListener('click', () => {
-            editorCamX += TILE * 5;
-        });
+        document.getElementById('scrollLeftBtn').addEventListener('click', () => { editorCamX = Math.max(-TILE * 2, editorCamX - TILE * 5); });
+        document.getElementById('scrollRightBtn').addEventListener('click', () => { editorCamX += TILE * 5; });
 
-        // Модалка налаштувань рівня
         const levelSettingsModal = document.getElementById('levelSettingsModal');
         const settingBgColor = document.getElementById('settingBgColor');
         const settingSpeed = document.getElementById('settingSpeed');
         const settingSpeedValue = document.getElementById('settingSpeedValue');
         const settingMusic = document.getElementById('settingMusic');
-        const uploadCustomAudioBtn = document.getElementById('uploadCustomAudioBtn');
         const customAudioInput = document.getElementById('customAudioInput');
         const customAudioStatus = document.getElementById('customAudioStatus');
         const importLvlInput = document.getElementById('importLvlInput');
-
-        document.getElementById('settingsEditorBtn')?.addEventListener('click', () => {
-            settingBgColor.value = customSettings.bgColor || LEVELS[0].theme.skyTop;
-            settingSpeed.value = customSettings.speed || LEVELS[0].speed;
-            settingSpeedValue.textContent = `${settingSpeed.value} px/s`;
-            renderMusicOptions();
-            settingMusic.value = customSettings.musicId || 'track_1';
-            levelSettingsModal.classList.remove('hidden');
-        });
-
-        document.getElementById('saveEditorBtn')?.addEventListener('click', () => {
-            localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-            localStorage.setItem('gooseGDCustomSettings', JSON.stringify(customSettings));
-            showToast(editorToast, 'Рівень збережено!');
-        });
-
-        document.getElementById('exportLvlBtn')?.addEventListener('click', () => {
-            try {
-                const payload = {
-                    version: 1,
-                    name: 'Мій рівень',
-                    settings: customSettings,
-                    objects: customObjects
-                };
-                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'goose-custom-level.lvl';
-                a.click();
-                URL.revokeObjectURL(url);
-                showToast(editorToast, 'Експортовано .lvl!');
-            } catch (err) {
-                showToast(editorToast, 'Помилка експорту');
-            }
-        });
-
-        document.getElementById('importLvlBtn')?.addEventListener('click', () => {
-            importLvlInput?.click();
-        });
-
-        importLvlInput?.addEventListener('change', (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const parsed = JSON.parse(String(reader.result || '{}'));
-                    if (Array.isArray(parsed.objects)) {
-                        customObjects = parsed.objects;
-                        selectedObjIndex = -1;
-                        localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-                    }
-                    if (parsed.settings && typeof parsed.settings === 'object') {
-                        customSettings = { ...defaultCustomSettings, ...parsed.settings, musicId: 'track_1' };
-                        localStorage.setItem('gooseGDCustomSettings', JSON.stringify(customSettings));
-                    }
-                    syncObjectInspector();
-                    showToast(editorToast, 'Імпортовано .lvl!');
-                } catch (err) {
-                    showToast(editorToast, 'Некоректний .lvl файл');
-                }
-            };
-            reader.readAsText(file);
-            e.target.value = '';
-        });
-
-        document.getElementById('clearEditorBtn')?.addEventListener('click', () => {
-            openClearConfirmModal();
-        });
-
-        // Інспектор вибраного об'єкта та підтвердження очищення
-        const objectInspector = document.getElementById('objectInspector');
-        const objTypeSelect = document.getElementById('objTypeSelect');
-        const objColorInput = document.getElementById('objColorInput');
-        const objSolidInput = document.getElementById('objSolidInput');
-        const deleteSelectedObjBtn = document.getElementById('deleteSelectedObjBtn');
-        const deselectObjBtn = document.getElementById('deselectObjBtn');
-        const clearConfirmModal = document.getElementById('clearConfirmModal');
-        const cancelClearBtn = document.getElementById('cancelClearBtn');
-        const confirmClearBtn = document.getElementById('confirmClearBtn');
-
-        function getDefaultColorForType(type) {
-            if (type === 'spike') return '#f43f5e';
-            if (type === 'block') return '#1e293b';
-            if (type === 'pad') return '#facc15';
-            if (type === 'color') return '#ec4899';
-            if (type === 'finish') return '#10b981';
-            return '#38bdf8';
-        }
-
-        function getDefaultSolidForType(type) {
-            return type === 'block' || type === 'spike';
-        }
-
-        function syncObjectInspector() {
-            const obj = customObjects[selectedObjIndex];
-            if (!obj || mode !== 'editor') {
-                objectInspector?.classList.add('hidden');
-                return;
-            }
-            objectInspector?.classList.remove('hidden');
-            objTypeSelect.value = obj.t;
-            objColorInput.value = obj.color || getDefaultColorForType(obj.t);
-            objSolidInput.checked = obj.solid !== undefined ? Boolean(obj.solid) : getDefaultSolidForType(obj.t);
-        }
-
-        function selectObjectAt(gridX, gridY) {
-            const idx = customObjects.findIndex(o => o.x === gridX && o.y === gridY);
-            selectedObjIndex = idx;
-            syncObjectInspector();
-            return idx !== -1;
-        }
-
-        function deleteSelectedObject() {
-            if (selectedObjIndex < 0 || selectedObjIndex >= customObjects.length) return false;
-            customObjects.splice(selectedObjIndex, 1);
-            selectedObjIndex = -1;
-            localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-            syncObjectInspector();
-            showToast(editorToast, 'Об\'єкт видалено!');
-            return true;
-        }
-
-        function openClearConfirmModal() {
-            clearConfirmModal?.classList.remove('hidden');
-        }
-
-        function closeClearConfirmModal() {
-            clearConfirmModal?.classList.add('hidden');
-        }
-
-        function performClearLevel() {
-            customObjects = [{ t: 'finish', x: 25, y: 0, solid: false }];
-            selectedObjIndex = -1;
-            localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-            editorCamX = 0;
-            syncObjectInspector();
-            closeClearConfirmModal();
-            showToast(editorToast, 'Рівень очищено!');
-        }
-
-        // --- Автоматичний аналіз складності та генерація рівнів ---
-        function evaluateLevelDifficulty(objects, speed = 260) {
-            const spikes = objects.filter(o => o.t === 'spike').length;
-            const pads = objects.filter(o => o.t === 'pad').length;
-            const blocks = objects.filter(o => o.t === 'block').length;
-            const maxX = objects.reduce((m, o) => Math.max(m, o.x || 0), 20);
-            const density = (spikes * 1.6 + blocks * 0.6 + pads * 0.8) / Math.max(12, maxX);
-
-            let maxSpikeRun = 0;
-            let currentRun = 0;
-            const spikeXs = [...new Set(objects.filter(o => o.t === 'spike' && (o.y || 0) === 0).map(o => o.x))].sort((a, b) => a - b);
-            for (let i = 0; i < spikeXs.length; i++) {
-                if (i === 0 || spikeXs[i] - spikeXs[i - 1] <= 2) {
-                    currentRun++;
-                    maxSpikeRun = Math.max(maxSpikeRun, currentRun);
-                } else {
-                    currentRun = 1;
-                }
-            }
-
-            const score = density * 100 + maxSpikeRun * 14 + Math.max(0, (speed - 260) * 0.08);
-            if (score >= 42 || maxSpikeRun >= 6) {
-                return { label: 'Extreme Demon', color: 'text-rose-400 border-rose-500/70' };
-            }
-            if (score >= 25 || maxSpikeRun >= 4) {
-                return { label: 'Складний', color: 'text-fuchsia-300 border-fuchsia-400/70' };
-            }
-            if (score >= 14) {
-                return { label: 'Середній', color: 'text-sky-300 border-sky-400/70' };
-            }
-            return { label: 'Легкий', color: 'text-emerald-300 border-emerald-400/70' };
-        }
-
-        function updateEditorDifficultyBadge() {
-            const badge = document.getElementById('editorDifficultyBadge');
-            if (!badge) return;
-            const localDiff = evaluateLevelDifficulty(customObjects, customSettings.speed || 260);
-            const label = customSettings.aiDifficulty ? `${customSettings.aiDifficulty} (ШІ)` : localDiff.label;
-            const color = label.includes('Extreme') || label.includes('Demon')
-                ? 'text-rose-400 border-rose-500/70'
-                : label.includes('Складн')
-                    ? 'text-fuchsia-300 border-fuchsia-400/70'
-                    : label.includes('Середн')
-                        ? 'text-sky-300 border-sky-400/70'
-                        : 'text-emerald-300 border-emerald-400/70';
-            badge.textContent = `Складність: ${label}`;
-            badge.className = `bg-slate-950/80 border rounded-xl px-2.5 py-1.5 text-xs font-black ${color}`;
-        }
-
-        // --- ШІ-генератор рівня, музики та складності ---
-        const aiGeneratorModal = document.getElementById('aiGeneratorModal');
-        const aiPromptInput = document.getElementById('aiPromptInput');
-        const aiGenStatus = document.getElementById('aiGenStatus');
-        const submitAiGenBtn = document.getElementById('submitAiGenBtn');
-
-        function buildFallbackAiLevel(promptText) {
-            const p = (promptText || '').toLowerCase();
-            const isDemon = p.includes('demon') || p.includes('extreme') || p.includes('пекло') || p.includes('неможлив');
-            const isFast = isDemon || p.includes('швидк') || p.includes('gas') || p.includes('газ') || p.includes('drive');
-            const isCalm = !isDemon && (p.includes('легк') || p.includes('спокійн') || p.includes('chill') || p.includes('ферм'));
-
-            const speed = isDemon ? 410 : isFast ? 355 : isCalm ? 245 : 300;
-            const tempo = isDemon ? 176 : isFast ? 154 : isCalm ? 114 : 132;
-            const difficulty = isDemon ? 'Extreme Demon' : isFast ? 'Складний' : isCalm ? 'Легкий' : 'Середній';
-            const bgColor = p.includes('неон') || p.includes('synth') ? '#3b0764'
-                : p.includes('вогон') || p.includes('fire') || isDemon ? '#450a0a'
-                : p.includes('океан') || p.includes('water') || p.includes('міст') ? '#0c4a6e'
-                : '#064e3b';
-
-            const scale = isDemon
-                ? [220, 233.08, 311.13, 329.63, 440, 466.16, 329.63, 277.18]
-                : [261.63, 329.63, 392.0, 523.25, 440.0, 392.0, 329.63, 293.66];
-
-            const title = promptText.trim()
-                ? `✨ ${promptText.trim().slice(0, 28)}`
-                : '✨ ШІ-Рівень';
-
-            const songTitle = `AI Beat — ${difficulty} (${tempo} BPM)`;
-            const objects = [];
-            const beatCount = isDemon ? 36 : isCalm ? 20 : 28;
-            const stepTiles = isDemon ? 3 : isCalm ? 5 : 4;
-
-            for (let i = 2; i <= beatCount; i++) {
-                const x = i * stepTiles;
-                if (i % 8 === 0) {
-                    objects.push({ t: 'color', x, y: 1, color: bgColor, solid: false });
-                }
-                if (isDemon) {
-                    objects.push({ t: 'pad', x, y: 0, color: '#facc15', solid: false });
-                    objects.push({ t: 'spike', x: x + 1, y: 0, color: '#f43f5e', solid: true });
-                    objects.push({ t: 'spike', x: x + 2, y: 0, color: '#f43f5e', solid: true });
-                    if (i % 3 === 0) {
-                        objects.push({ t: 'block', x: x + 2, y: 2, color: '#1e293b', solid: true });
-                    }
-                } else if (i % 4 === 0) {
-                    objects.push({ t: 'pad', x, y: 0, color: '#facc15', solid: false });
-                } else if (i % 2 === 0) {
-                    objects.push({ t: 'spike', x, y: 0, color: '#f43f5e', solid: true });
-                } else {
-                    objects.push({ t: 'block', x, y: 0, color: '#1e293b', solid: true });
-                }
-            }
-            objects.push({ t: 'finish', x: (beatCount + 2) * stepTiles, y: 0, solid: false });
-
-            return { title, difficulty, bgColor, speed, tempo, notes: scale, songTitle, objects };
-        }
-
-        async function generateLevelWithAI(promptText) {
-            const apiKey = '';
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            const payload = {
-                contents: [{
-                    parts: [{
-                        text: `Створи рівень для Geometry Dash-подібної гри за промптом: "${promptText}".
-Поверни ТІЛЬКИ валідний JSON (без markdown) з полями:
-- title (string, коротка назва українською)
-- difficulty (string: "Легкий" | "Середній" | "Складний" | "Extreme Demon")
-- bgColor (string, hex-колір фону)
-- speed (number, 200..440)
-- tempo (number, 100..190)
-- songTitle (string, назва згенерованої пісні/треку)
-- notes (array з 8 частот у Гц, наприклад [261.63, 329.63, 392.0, 523.25, 440, 392, 329.63, 293.66])
-- objects (array об'єктів {t: "spike"|"block"|"pad"|"color"|"finish", x: number >= 6, y: 0..3, color: hex, solid: boolean}, синхронізованих під ритм, обов'язково з одним "finish" у кінці).`
-                    }]
-                }],
-                generationConfig: {
-                    responseMimeType: 'application/json'
-                }
-            };
-
-            try {
-                const res = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                if (!res.ok) throw new Error('API response error');
-                const data = await res.json();
-                const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                const parsed = JSON.parse(rawText);
-                if (!Array.isArray(parsed.objects) || parsed.objects.length === 0) {
-                    throw new Error('Invalid objects');
-                }
-                return parsed;
-            } catch (err) {
-                return buildFallbackAiLevel(promptText);
-            }
-        }
-
-        document.getElementById('genEasyBtn')?.addEventListener('click', () => {
-            aiGenStatus.textContent = '';
-            aiGeneratorModal?.classList.remove('hidden');
-            aiPromptInput?.focus();
-        });
-
-        document.getElementById('closeAiModalBtn')?.addEventListener('click', () => {
-            aiGeneratorModal?.classList.add('hidden');
-        });
-        document.getElementById('cancelAiGenBtn')?.addEventListener('click', () => {
-            aiGeneratorModal?.classList.add('hidden');
-        });
-
-        submitAiGenBtn?.addEventListener('click', async () => {
-            const promptText = (aiPromptInput?.value || '').trim();
-            if (!promptText) {
-                aiGenStatus.textContent = 'Введи опис рівня перед генерацією.';
-                return;
-            }
-            submitAiGenBtn.disabled = true;
-            aiGenStatus.textContent = 'ШІ генерує пісню, колір, швидкість, складність та рівень...';
-
-            const aiLevel = await generateLevelWithAI(promptText);
-
-            const aiTrack = NG_TRACKS.find(t => t.id === 'track_ai') || { id: 'track_ai', url: '' };
-            aiTrack.title = aiLevel.songTitle || `AI Track — ${promptText.slice(0, 20)}`;
-            aiTrack.tempo = Number(aiLevel.tempo) || 138;
-            aiTrack.notes = Array.isArray(aiLevel.notes) && aiLevel.notes.length
-                ? aiLevel.notes.map(n => Number(n) || 330)
-                : [261.63, 329.63, 392.0, 523.25, 440, 392, 329.63, 293.66];
-            if (!NG_TRACKS.some(t => t.id === 'track_ai')) {
-                NG_TRACKS.push(aiTrack);
-            }
-
-            customObjects = aiLevel.objects.map(o => ({
-                t: ['spike', 'block', 'pad', 'color', 'finish'].includes(o.t) ? o.t : 'spike',
-                x: Math.max(4, Number(o.x) || 8),
-                y: Math.max(0, Math.min(4, Number(o.y) || 0)),
-                color: o.color || getDefaultColorForType(o.t),
-                solid: o.solid !== undefined ? Boolean(o.solid) : getDefaultSolidForType(o.t)
-            }));
-            if (!customObjects.some(o => o.t === 'finish')) {
-                const maxX = customObjects.reduce((m, o) => Math.max(m, o.x), 20);
-                customObjects.push({ t: 'finish', x: maxX + 6, y: 0, solid: false });
-            }
-
-            customSettings = {
-                ...customSettings,
-                bgColor: aiLevel.bgColor || '#1e1b4b',
-                speed: Math.max(180, Math.min(460, Number(aiLevel.speed) || 320)),
-                musicId: 'track_ai',
-                title: aiLevel.title || `✨ ${promptText.slice(0, 28)}`,
-                aiDifficulty: aiLevel.difficulty || evaluateLevelDifficulty(customObjects, customSettings.speed).label
-            };
-
-            selectedObjIndex = -1;
-            editorCamX = 0;
-            localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-            localStorage.setItem('gooseGDCustomSettings', JSON.stringify(customSettings));
-            renderMusicOptions();
-            syncObjectInspector();
-            updateEditorDifficultyBadge();
-
-            levelNameLabel.textContent = `🛠️ ${customSettings.title}`;
-            submitAiGenBtn.disabled = false;
-            aiGeneratorModal?.classList.add('hidden');
-            showToast(editorToast, `Згенеровано: ${customSettings.title}!`);
-        });
-
-        document.getElementById('genTrollDemonBtn')?.addEventListener('click', () => {
-            generateLevel('troll_demon');
-            showToast(editorToast, 'Згенеровано прихований Extreme Demon!');
-        });
-
-        objTypeSelect?.addEventListener('change', () => {
-            const obj = customObjects[selectedObjIndex];
-            if (!obj) return;
-            obj.t = objTypeSelect.value;
-            if (obj.t === 'finish') {
-                customObjects = customObjects.filter((item, idx) => idx === selectedObjIndex || item.t !== 'finish');
-                selectedObjIndex = customObjects.indexOf(obj);
-            }
-            obj.color = getDefaultColorForType(obj.t);
-            obj.solid = getDefaultSolidForType(obj.t);
-            localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-            syncObjectInspector();
-            updateEditorDifficultyBadge();
-        });
-
-        objColorInput?.addEventListener('input', () => {
-            const obj = customObjects[selectedObjIndex];
-            if (!obj) return;
-            obj.color = objColorInput.value;
-            localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-        });
-
-        objSolidInput?.addEventListener('change', () => {
-            const obj = customObjects[selectedObjIndex];
-            if (!obj) return;
-            obj.solid = objSolidInput.checked;
-            localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-        });
-
-        deleteSelectedObjBtn?.addEventListener('click', deleteSelectedObject);
-        deselectObjBtn?.addEventListener('click', () => {
-            selectedObjIndex = -1;
-            syncObjectInspector();
-        });
-        cancelClearBtn?.addEventListener('click', closeClearConfirmModal);
-        confirmClearBtn?.addEventListener('click', performClearLevel);
 
         function renderMusicOptions() {
             settingMusic.innerHTML = NG_TRACKS.map(t => `<option value="${t.id}">${t.title}</option>`).join('');
         }
         renderMusicOptions();
 
-        uploadCustomAudioBtn?.addEventListener('click', () => customAudioInput?.click());
+        document.getElementById('settingsEditorBtn')?.addEventListener('click', () => {
+            settingBgColor.value = customSettings.bgColor || LEVELS[0].theme.skyTop;
+            settingSpeed.value = customSettings.speed || LEVELS[0].speed;
+            settingSpeedValue.textContent = `${settingSpeed.value} px/s`;
+            renderMusicOptions(); settingMusic.value = customSettings.musicId || 'track_1';
+            levelSettingsModal.classList.remove('hidden');
+        });
+        settingSpeed.addEventListener('input', () => { settingSpeedValue.textContent = `${settingSpeed.value} px/s`; });
+        document.getElementById('closeSettingsBtn').addEventListener('click', () => levelSettingsModal.classList.add('hidden'));
+        document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+            customSettings = { ...customSettings, bgColor: settingBgColor.value, speed: parseInt(settingSpeed.value, 10), musicId: settingMusic.value };
+            saveCustomLevelState(); levelSettingsModal.classList.add('hidden'); updateEditorDifficultyBadge(); showToast(editorToast, 'Налаштування збережено!');
+        });
+
+        document.getElementById('uploadCustomAudioBtn')?.addEventListener('click', () => customAudioInput?.click());
         customAudioInput?.addEventListener('change', (e) => {
             const files = Array.from(e.target.files || []);
             if (!files.length) return;
-            files.forEach((file) => {
+            files.forEach(file => {
                 const url = URL.createObjectURL(file);
-                const matchedIdx = NG_TRACKS.findIndex(t => file.name.includes(t.title.slice(0, 7)));
-                const target = matchedIdx >= 0 ? NG_TRACKS[matchedIdx] : NG_TRACKS[0];
-                target.url = url;
-                target.title = file.name;
+                const target = NG_TRACKS[0]; target.url = url; target.title = file.name;
             });
-            renderMusicOptions();
-            customAudioStatus.textContent = `Підключено файлів: ${files.length}`;
-            if (mode === 'play') {
-                const activeId = MusicSys.currentTrackId || 'track_1';
-                MusicSys.playTrack(activeId);
-            }
-            showToast(editorToast, 'Твої аудіо підключено!');
-        });
-        settingSpeed.addEventListener('input', () => {
-            settingSpeedValue.textContent = `${settingSpeed.value} px/s`;
-        });
-        document.getElementById('closeSettingsBtn').addEventListener('click', () => {
-            levelSettingsModal.classList.add('hidden');
-        });
-        document.getElementById('saveSettingsBtn').addEventListener('click', () => {
-            customSettings = {
-                bgColor: settingBgColor.value,
-                speed: parseInt(settingSpeed.value, 10),
-                musicId: settingMusic.value
-            };
-            localStorage.setItem('gooseGDCustomSettings', JSON.stringify(customSettings));
-            levelSettingsModal.classList.add('hidden');
-            showToast(editorToast, 'Налаштування збережено!');
+            renderMusicOptions(); customAudioStatus.textContent = `Підключено файлів: ${files.length}`; showToast(editorToast, 'Твої аудіо підключено!');
         });
 
-        const colorTriggerModal = document.getElementById('colorTriggerModal');
-        const colorTriggerPicker = document.getElementById('colorTriggerPicker');
-        document.getElementById('cancelColorTriggerBtn').addEventListener('click', () => {
-            pendingColorCell = null;
-            colorTriggerModal.classList.add('hidden');
+        document.getElementById('saveEditorBtn')?.addEventListener('click', () => { saveCustomLevelState(); showToast(editorToast, 'Рівень збережено!'); });
+
+        document.getElementById('exportLvlBtn')?.addEventListener('click', () => {
+            const jsonText = JSON.stringify({ version: 1, name: customSettings.title || 'Мій рівень', settings: customSettings, objects: customObjects }, null, 2);
+            try {
+                const blob = new Blob([jsonText], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = 'goose-custom-level.lvl'; a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(editorToast, 'Експортовано .lvl!');
+            } catch (err) {
+                const ta = document.createElement('textarea'); ta.value = jsonText; document.body.appendChild(ta); ta.select();
+                document.execCommand('copy'); document.body.removeChild(ta);
+                showToast(editorToast, 'JSON скопійовано в буфер!');
+            }
         });
+
+        document.getElementById('importLvlBtn')?.addEventListener('click', () => importLvlInput?.click());
+        importLvlInput?.addEventListener('change', (e) => {
+            const file = e.target.files?.[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    if (Array.isArray(parsed.objects)) { customObjects = parsed.objects; selectedObjIndex = -1; }
+                    if (parsed.settings && typeof parsed.settings === 'object') customSettings = { ...defaultCustomSettings, ...parsed.settings };
+                    saveCustomLevelState(); syncObjectInspector(); updateEditorDifficultyBadge(); showToast(editorToast, 'Імпортовано .lvl!');
+                } catch (err) { showToast(editorToast, 'Некоректний .lvl файл'); }
+            };
+            reader.readAsText(file); e.target.value = '';
+        });
+
+        // Інспектор та очищення
+        const objectInspector = document.getElementById('objectInspector');
+        const objTypeSelect = document.getElementById('objTypeSelect');
+        const objColorInput = document.getElementById('objColorInput');
+        const objSolidInput = document.getElementById('objSolidInput');
+        const clearConfirmModal = document.getElementById('clearConfirmModal');
+
+        function getDefaultColorForType(t) { return { spike: '#f43f5e', block: '#1e293b', pad: '#facc15', color: '#ec4899', finish: '#10b981' }[t] || '#38bdf8'; }
+        function getDefaultSolidForType(t) { return t === 'block' || t === 'spike'; }
+
+        function syncObjectInspector() {
+            const obj = customObjects[selectedObjIndex];
+            if (!obj || mode !== 'editor') { objectInspector?.classList.add('hidden'); return; }
+            objectInspector?.classList.remove('hidden');
+            objTypeSelect.value = obj.t; objColorInput.value = obj.color || getDefaultColorForType(obj.t);
+            objSolidInput.checked = obj.solid !== undefined ? Boolean(obj.solid) : getDefaultSolidForType(obj.t);
+        }
+
+        function deleteSelectedObject() {
+            if (selectedObjIndex < 0 || selectedObjIndex >= customObjects.length) return false;
+            customObjects.splice(selectedObjIndex, 1); selectedObjIndex = -1; markUnsaved();
+            safeStorage.set('gooseGDCustom', JSON.stringify(customObjects)); syncObjectInspector(); updateEditorDifficultyBadge();
+            showToast(editorToast, 'Об\'єкт видалено!'); return true;
+        }
+
+        document.getElementById('clearEditorBtn')?.addEventListener('click', () => clearConfirmModal?.classList.remove('hidden'));
+        document.getElementById('cancelClearBtn')?.addEventListener('click', () => clearConfirmModal?.classList.add('hidden'));
+        document.getElementById('confirmClearBtn')?.addEventListener('click', () => {
+            customObjects = [{ t: 'finish', x: 25, y: 0, solid: false }]; selectedObjIndex = -1; editorCamX = 0; markUnsaved();
+            safeStorage.set('gooseGDCustom', JSON.stringify(customObjects)); syncObjectInspector(); updateEditorDifficultyBadge();
+            clearConfirmModal?.classList.add('hidden'); showToast(editorToast, 'Рівень очищено!');
+        });
+
+        objTypeSelect?.addEventListener('change', () => {
+            const obj = customObjects[selectedObjIndex]; if (!obj) return;
+            obj.t = objTypeSelect.value; obj.color = getDefaultColorForType(obj.t); obj.solid = getDefaultSolidForType(obj.t);
+            markUnsaved(); safeStorage.set('gooseGDCustom', JSON.stringify(customObjects)); syncObjectInspector(); updateEditorDifficultyBadge();
+        });
+        objColorInput?.addEventListener('input', () => { const obj = customObjects[selectedObjIndex]; if (!obj) return; obj.color = objColorInput.value; markUnsaved(); });
+        objSolidInput?.addEventListener('change', () => { const obj = customObjects[selectedObjIndex]; if (!obj) return; obj.solid = objSolidInput.checked; markUnsaved(); });
+        document.getElementById('deleteSelectedObjBtn')?.addEventListener('click', deleteSelectedObject);
+        document.getElementById('deselectObjBtn')?.addEventListener('click', () => { selectedObjIndex = -1; syncObjectInspector(); });
+
+        // Складність та ШІ
+        function evaluateLevelDifficulty(objects, speed = 260) {
+            const spikes = objects.filter(o => o.t === 'spike').length, pads = objects.filter(o => o.t === 'pad').length, blocks = objects.filter(o => o.t === 'block').length;
+            const maxX = objects.reduce((m, o) => Math.max(m, o.x || 0), 20);
+            const score = ((spikes * 1.6 + blocks * 0.6 + pads * 0.8) / Math.max(12, maxX)) * 100 + Math.max(0, (speed - 260) * 0.08);
+            if (score >= 42) return { label: 'Extreme Demon' };
+            if (score >= 25) return { label: 'Складний' };
+            if (score >= 14) return { label: 'Середній' };
+            return { label: 'Легкий' };
+        }
+        function updateEditorDifficultyBadge() {
+            const badge = document.getElementById('editorDifficultyBadge'); if (!badge) return;
+            const localDiff = evaluateLevelDifficulty(customObjects, customSettings.speed || 260);
+            badge.textContent = `Складність: ${customSettings.aiDifficulty ? `${customSettings.aiDifficulty} (ШІ)` : localDiff.label}`;
+        }
+
+        const aiGeneratorModal = document.getElementById('aiGeneratorModal');
+        const aiPromptInput = document.getElementById('aiPromptInput');
+        const aiGenStatus = document.getElementById('aiGenStatus');
+        document.getElementById('genEasyBtn')?.addEventListener('click', () => { aiGenStatus.textContent = ''; aiGeneratorModal?.classList.remove('hidden'); aiPromptInput?.focus(); });
+        document.getElementById('closeAiModalBtn')?.addEventListener('click', () => aiGeneratorModal?.classList.add('hidden'));
+        document.getElementById('cancelAiGenBtn')?.addEventListener('click', () => aiGeneratorModal?.classList.add('hidden'));
+        document.getElementById('submitAiGenBtn')?.addEventListener('click', () => {
+            const p = (aiPromptInput?.value || '').toLowerCase();
+            const isDemon = p.includes('demon') || p.includes('extreme') || p.includes('неможлив');
+            const speed = isDemon ? 400 : (p.includes('швидк') ? 345 : 260);
+            const bgColor = p.includes('неон') ? '#3b0764' : (isDemon ? '#450a0a' : '#064e3b');
+            const difficulty = isDemon ? 'Extreme Demon' : (speed > 320 ? 'Складний' : 'Легкий');
+            const objects = [];
+            for (let i = 2; i <= 22; i++) {
+                const x = i * (isDemon ? 3 : 4);
+                objects.push({ t: i % 4 === 0 ? 'pad' : (i % 2 === 0 ? 'spike' : 'block'), x, y: 0, color: getDefaultColorForType(i % 4 === 0 ? 'pad' : (i % 2 === 0 ? 'spike' : 'block')), solid: i % 4 !== 0 });
+            }
+            objects.push({ t: 'finish', x: 96, y: 0, solid: false });
+            customObjects = objects;
+            customSettings = { ...customSettings, bgColor, speed, title: `✨ ${(aiPromptInput?.value || 'ШІ-Рівень').slice(0, 24)}`, aiDifficulty: difficulty };
+            selectedObjIndex = -1; editorCamX = 0; markUnsaved();
+            syncObjectInspector(); updateEditorDifficultyBadge(); levelNameLabel.textContent = `🛠️ ${customSettings.title}`;
+            aiGeneratorModal?.classList.add('hidden'); showToast(editorToast, 'ШІ-рівень згенеровано!');
+        });
+
+        // Тригер кольору
+        const colorTriggerModal = document.getElementById('colorTriggerModal');
+        document.getElementById('cancelColorTriggerBtn').addEventListener('click', () => { pendingColorCell = null; colorTriggerModal.classList.add('hidden'); });
         document.getElementById('confirmColorTriggerBtn').addEventListener('click', () => {
             if (pendingColorCell) {
-                const { gridX, gridY } = pendingColorCell;
-                customObjects = customObjects.filter(o => !(o.x === gridX && o.y === gridY));
-                customObjects.push({ t: 'color', x: gridX, y: gridY, color: colorTriggerPicker.value });
-                localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-                showToast(editorToast, 'Тригер кольору додано!');
+                customObjects = customObjects.filter(o => !(o.x === pendingColorCell.gridX && o.y === pendingColorCell.gridY));
+                customObjects.push({ t: 'color', x: pendingColorCell.gridX, y: pendingColorCell.gridY, color: document.getElementById('colorTriggerPicker').value, solid: false });
+                markUnsaved(); showToast(editorToast, 'Тригер кольору додано!');
             }
-            pendingColorCell = null;
-            colorTriggerModal.classList.add('hidden');
+            pendingColorCell = null; colorTriggerModal.classList.add('hidden');
         });
 
+        // Попередження перед тестом
+        const testWarningModal = document.getElementById('testWarningModal');
+        const testWarningTitle = document.getElementById('testWarningTitle');
+        const testWarningText = document.getElementById('testWarningText');
+        function launchEditorTest() {
+            startLevel(customObjects, customSettings.title || '⭐ Тест рівня', { ...LEVELS[0].theme, skyTop: customSettings.bgColor || LEVELS[0].theme.skyTop }, customSettings.speed || LEVELS[0].speed, true, customSettings.musicId || 'track_1');
+        }
         document.getElementById('testEditorBtn').addEventListener('click', () => {
-            localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-            const theme = { ...LEVELS[0].theme, skyTop: customSettings.bgColor || LEVELS[0].theme.skyTop };
-            startLevel(customObjects, customSettings.title || '⭐ Тест рівня', theme, customSettings.speed || LEVELS[0].speed, true, customSettings.musicId || LEVELS[0].musicId);
+            const changed = hasUnsavedChanges || JSON.stringify(customObjects) !== lastSavedSnapshot;
+            if (isProjectEffectivelyEmpty()) {
+                testWarningTitle.textContent = '⚠️ Порожній проєкт!';
+                testWarningText.textContent = 'У рівні зараз немає жодної перешкоди. Усе одно тестувати?';
+                testWarningModal?.classList.remove('hidden'); return;
+            }
+            if (changed) {
+                testWarningTitle.textContent = '💾 Є незбережені зміни!';
+                testWarningText.textContent = 'Збережи рівень перед тестом, щоб не втратити прогрес при закритті браузера!';
+                testWarningModal?.classList.remove('hidden'); return;
+            }
+            launchEditorTest();
         });
+        document.getElementById('cancelTestBtn')?.addEventListener('click', () => testWarningModal?.classList.add('hidden'));
+        document.getElementById('testWithoutSaveBtn')?.addEventListener('click', () => { testWarningModal?.classList.add('hidden'); launchEditorTest(); });
+        document.getElementById('saveAndTestBtn')?.addEventListener('click', () => { saveCustomLevelState(); testWarningModal?.classList.add('hidden'); showToast(editorToast, 'Збережено!'); launchEditorTest(); });
 
         canvas.addEventListener('pointerdown', (e) => {
             const rect = canvas.getBoundingClientRect();
-            const scaleX = canvas.width / rect.width;
-            const scaleY = canvas.height / rect.height;
-            const px = (e.clientX - rect.left) * scaleX;
-            const py = (e.clientY - rect.top) * scaleY;
-
-            if (mode === 'play') {
-                doJump();
-            } else if (mode === 'editor') {
-                const worldX = px + editorCamX;
-                const gridX = Math.floor(worldX / TILE);
-                const gridY = Math.floor((groundY - py) / TILE);
-
-                if (gridX < 2 || gridY < 0 || gridY > 6) return;
-
-                if (selectedTool === 'select') {
-                    if (!selectObjectAt(gridX, gridY)) {
-                        selectedObjIndex = -1;
-                        syncObjectInspector();
-                    }
-                    return;
-                }
-
-                if (selectedTool === 'color') {
-                    pendingColorCell = { gridX, gridY };
-                    colorTriggerModal.classList.remove('hidden');
-                    return;
-                }
-
-                customObjects = customObjects.filter(o => !(o.x === gridX && o.y === gridY));
-                selectedObjIndex = -1;
-
-                if (selectedTool !== 'erase') {
-                    if (selectedTool === 'finish') {
-                        customObjects = customObjects.filter(o => o.t !== 'finish');
-                    }
-                    const newObj = {
-                        t: selectedTool,
-                        x: gridX,
-                        y: gridY,
-                        color: getDefaultColorForType(selectedTool),
-                        solid: getDefaultSolidForType(selectedTool)
-                    };
-                    customObjects.push(newObj);
-                    selectedObjIndex = customObjects.length - 1;
-                }
-                localStorage.setItem('gooseGDCustom', JSON.stringify(customObjects));
-                syncObjectInspector();
+            const px = (e.clientX - rect.left) * (canvas.width / rect.width);
+            const py = (e.clientY - rect.top) * (canvas.height / rect.height);
+            if (mode === 'play') { doJump(); return; }
+            if (mode !== 'editor') return;
+            const gridX = Math.floor((px + editorCamX) / TILE), gridY = Math.floor((groundY - py) / TILE);
+            if (gridX < 2 || gridY < 0 || gridY > 6) return;
+            if (selectedTool === 'select') { selectedObjIndex = customObjects.findIndex(o => o.x === gridX && o.y === gridY); syncObjectInspector(); return; }
+            if (selectedTool === 'color') { pendingColorCell = { gridX, gridY }; colorTriggerModal.classList.remove('hidden'); return; }
+            customObjects = customObjects.filter(o => !(o.x === gridX && o.y === gridY)); selectedObjIndex = -1;
+            if (selectedTool !== 'erase') {
+                if (selectedTool === 'finish') customObjects = customObjects.filter(o => o.t !== 'finish');
+                customObjects.push({ t: selectedTool, x: gridX, y: gridY, color: getDefaultColorForType(selectedTool), solid: getDefaultSolidForType(selectedTool) });
+                selectedObjIndex = customObjects.length - 1;
             }
+            markUnsaved(); syncObjectInspector(); updateEditorDifficultyBadge();
         });
 
         window.addEventListener('keydown', (e) => {
             editorKeys[e.code] = true;
             if (mode === 'play') {
-                if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
-                    e.preventDefault();
-                    doJump();
-                } else if (e.code === 'KeyR') {
-                    attempts++;
-                    attemptsCount.textContent = attempts;
-                    resetRun();
-                } else if (e.code === 'KeyH') {
-                    doHonk();
-                }
+                if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); doJump(); }
+                else if (e.code === 'KeyR') { attempts++; attemptsCount.textContent = attempts; resetRun(); }
+                else if (e.code === 'KeyH') doHonk();
             } else if (mode === 'editor') {
                 const tag = document.activeElement?.tagName;
                 if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
                 if (e.code === 'Delete' || e.code === 'Backspace') {
                     e.preventDefault();
-                    if (selectedObjIndex >= 0 && selectedObjIndex < customObjects.length) {
-                        deleteSelectedObject();
-                    } else {
-                        openClearConfirmModal();
-                    }
+                    if (selectedObjIndex >= 0 && selectedObjIndex < customObjects.length) deleteSelectedObject();
+                    else clearConfirmModal?.classList.remove('hidden');
                 }
             }
         });
-        window.addEventListener('keyup', (e) => {
-            editorKeys[e.code] = false;
-        });
+        window.addEventListener('keyup', (e) => { editorKeys[e.code] = false; });
 
         function loop(now) {
             if (mode === 'menu') return;
-            const dt = Math.min(0.05, (now - lastTime) / 1000);
-            lastTime = now;
-
-            if (mode === 'play') {
-                updatePlay(dt);
-                drawPlay();
-            } else if (mode === 'editor') {
-                if (editorKeys['ArrowLeft'] || editorKeys['KeyA']) {
-                    editorCamX = Math.max(-TILE * 2, editorCamX - 420 * dt);
-                }
-                if (editorKeys['ArrowRight'] || editorKeys['KeyD']) {
-                    editorCamX += 420 * dt;
-                }
+            const dt = Math.min(0.05, (now - lastTime) / 1000); lastTime = now;
+            if (mode === 'play') { updatePlay(dt); drawPlay(); }
+            else if (mode === 'editor') {
+                if (editorKeys['ArrowLeft'] || editorKeys['KeyA']) editorCamX = Math.max(-TILE * 2, editorCamX - 420 * dt);
+                if (editorKeys['ArrowRight'] || editorKeys['KeyD']) editorCamX += 420 * dt;
                 drawEditor();
-            } else if (mode === 'win') {
-                drawPlay();
-            }
-
+            } else if (mode === 'win') drawPlay();
             requestAnimationFrame(loop);
         }
 
         function updatePlay(dt) {
-            goose.x += currentSpeed * dt;
-            camX = goose.x - Math.min(180, canvas.width * 0.24);
-            wheelRot += currentSpeed * dt * 0.05;
-
-            goose.vy += goose.gravity * dt;
-            goose.y += goose.vy * dt;
-
+            goose.x += currentSpeed * dt; camX = goose.x - Math.min(180, canvas.width * 0.24); wheelRot += currentSpeed * dt * 0.05;
+            goose.vy += goose.gravity * dt; goose.y += goose.vy * dt;
             let landed = false;
-            if (goose.y + goose.size >= groundY) {
-                goose.y = groundY - goose.size;
-                goose.vy = 0;
-                landed = true;
-            }
-
-            const gLeft = goose.x + 6;
-            const gRight = goose.x + goose.size - 6;
-            const gTop = goose.y + 6;
-            const gBottom = goose.y + goose.size;
-
+            if (goose.y + goose.size >= groundY) { goose.y = groundY - goose.size; goose.vy = 0; landed = true; }
+            const gL = goose.x + 6, gR = goose.x + goose.size - 6, gT = goose.y + 6, gB = goose.y + goose.size;
             for (const o of currentLevelObjects) {
-                const ox = o.x * TILE;
-                const oy = groundY - (o.y + 1) * TILE;
-
+                const ox = o.x * TILE, oy = groundY - (o.y + 1) * TILE;
                 if (o.t === 'color') {
                     const key = `${o.x}:${o.y}`;
-                    if (!triggeredColors.has(key) && gRight >= ox) {
-                        triggeredColors.add(key);
-                        currentTheme.skyTop = o.color || '#ec4899';
-                        currentTheme.accent = o.color || '#ec4899';
-                    }
+                    if (!triggeredColors.has(key) && gR >= ox) { triggeredColors.add(key); currentTheme.skyTop = o.color || '#ec4899'; currentTheme.accent = o.color || '#ec4899'; }
                     continue;
                 }
-
                 if (o.t === 'finish') {
-                    if (gRight >= ox) {
-                        mode = 'win';
-                        AudioSys.playWin();
-                        winScreen.classList.remove('hidden');
-                        progressBar.style.width = '100%';
-                        progressText.textContent = '100%';
-                        return;
-                    }
+                    if (gR >= ox) { mode = 'win'; AudioSys.playWin(); winScreen.classList.remove('hidden'); progressBar.style.width = '100%'; progressText.textContent = '100%'; return; }
                     continue;
                 }
-
                 if (o.t === 'pad') {
-                    if (gRight > ox + 4 && gLeft < ox + TILE - 4 && gBottom > oy + TILE - 18 && gTop < oy + TILE) {
-                        goose.vy = goose.padForce;
-                        goose.isGrounded = false;
-                        AudioSys.playPad();
-                    }
+                    if (gR > ox + 4 && gL < ox + TILE - 4 && gB > oy + TILE - 18 && gT < oy + TILE) { goose.vy = goose.padForce; goose.isGrounded = false; AudioSys.playPad(); }
                     continue;
                 }
-
-                if (o.t === 'spike') {
-                    const isSolidSpike = o.solid !== false;
-                    if (isSolidSpike && gRight > ox + 16 && gLeft < ox + TILE - 16 && gBottom > oy + 20 && gTop < oy + TILE) {
-                        crash();
-                        return;
-                    }
-                    continue;
+                if (o.t === 'spike' && o.solid !== false) {
+                    if (gR > ox + 16 && gL < ox + TILE - 16 && gB > oy + 20 && gT < oy + TILE) { AudioSys.playCrash(); attempts++; attemptsCount.textContent = attempts; resetRun(); return; }
                 }
-
-                if (o.t === 'block') {
-                    const isSolidBlock = o.solid !== false;
-                    if (!isSolidBlock) continue;
-                    if (gRight > ox && gLeft < ox + TILE && gBottom >= oy - 1 && gTop < oy + TILE) {
+                if (o.t === 'block' && o.solid !== false) {
+                    if (gR > ox && gL < ox + TILE && gB >= oy - 1 && gT < oy + TILE) {
                         const prevBottom = (goose.y - goose.vy * dt) + goose.size;
-                        if (goose.vy >= 0 && prevBottom <= oy + 24) {
-                            goose.y = oy - goose.size;
-                            goose.vy = 0;
-                            landed = true;
-                        } else if (gBottom > oy + 4) {
-                            crash();
-                            return;
-                        }
+                        if (goose.vy >= 0 && prevBottom <= oy + 24) { goose.y = oy - goose.size; goose.vy = 0; landed = true; }
+                        else if (gB > oy + 4) { AudioSys.playCrash(); attempts++; attemptsCount.textContent = attempts; resetRun(); return; }
                     }
                 }
             }
-
-            if (landed) {
-                goose.isGrounded = true;
-                goose.rotation = 0;
-            } else {
-                goose.rotation += 7.5 * dt;
-            }
-
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
-                p.x += p.vx * dt;
-                p.y += p.vy * dt;
-                p.life -= dt;
-                if (p.life <= 0) particles.splice(i, 1);
-            }
-
+            goose.isGrounded = landed; goose.rotation = landed ? 0 : goose.rotation + 7.5 * dt;
+            for (let i = particles.length - 1; i >= 0; i--) { const p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; if (p.life <= 0) particles.splice(i, 1); }
             const pct = Math.min(100, Math.max(0, Math.floor((goose.x / finishX) * 100)));
-            progressBar.style.width = `${pct}%`;
-            progressText.textContent = `${pct}%`;
-
-            if (goose.x >= finishX) {
-                mode = 'win';
-                AudioSys.playWin();
-                winScreen.classList.remove('hidden');
-            }
-        }
-
-        function crash() {
-            AudioSys.playCrash();
-            attempts++;
-            attemptsCount.textContent = attempts;
-            resetRun();
+            progressBar.style.width = `${pct}%`; progressText.textContent = `${pct}%`;
         }
 
         function drawBackground(cameraX) {
             const grad = ctx.createLinearGradient(0, 0, 0, groundY);
-            grad.addColorStop(0, currentTheme.skyTop);
-            grad.addColorStop(1, currentTheme.skyBot);
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, canvas.width, groundY);
-
-            ctx.strokeStyle = currentTheme.grid;
-            ctx.lineWidth = 1;
+            grad.addColorStop(0, currentTheme.skyTop); grad.addColorStop(1, currentTheme.skyBot);
+            ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, groundY);
+            ctx.strokeStyle = currentTheme.grid; ctx.lineWidth = 1;
             const startX = -((cameraX * 0.5) % TILE);
-            for (let x = startX; x < canvas.width; x += TILE) {
-                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, groundY); ctx.stroke();
-            }
-            for (let y = groundY; y > 0; y -= TILE) {
-                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-            }
-
-            ctx.fillStyle = currentTheme.ground;
-            ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
-
-            ctx.fillStyle = currentTheme.accent;
-            ctx.fillRect(0, groundY, canvas.width, 4);
+            for (let x = startX; x < canvas.width; x += TILE) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, groundY); ctx.stroke(); }
+            for (let y = groundY; y > 0; y -= TILE) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+            ctx.fillStyle = currentTheme.ground; ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+            ctx.fillStyle = currentTheme.accent; ctx.fillRect(0, groundY, canvas.width, 4);
         }
 
         function drawObjects(objects, cameraX, selectedIdx = -1) {
             objects.forEach((o, idx) => {
-                const sx = o.x * TILE - cameraX;
-                const sy = groundY - (o.y + 1) * TILE;
+                const sx = o.x * TILE - cameraX, sy = groundY - (o.y + 1) * TILE;
                 if (sx < -TILE * 2 || sx > canvas.width + TILE) return;
-
                 if (o.t === 'spike') {
-                    ctx.fillStyle = o.color || '#f43f5e';
-                    ctx.beginPath();
-                    ctx.moveTo(sx + TILE / 2, sy + 6);
-                    ctx.lineTo(sx + TILE - 4, sy + TILE);
-                    ctx.lineTo(sx + 4, sy + TILE);
-                    ctx.closePath();
-                    ctx.fill();
-                    ctx.strokeStyle = '#ffffff';
-                    ctx.lineWidth = 2;
-                    ctx.stroke();
+                    ctx.fillStyle = o.color || '#f43f5e'; ctx.beginPath(); ctx.moveTo(sx + TILE / 2, sy + 6); ctx.lineTo(sx + TILE - 4, sy + TILE); ctx.lineTo(sx + 4, sy + TILE); ctx.closePath(); ctx.fill();
+                    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
                 } else if (o.t === 'block') {
-                    ctx.fillStyle = o.color || '#1e293b';
-                    ctx.fillRect(sx, sy, TILE, TILE);
-                    ctx.strokeStyle = o.solid === false ? '#94a3b8' : currentTheme.accent;
-                    ctx.lineWidth = 3;
-                    ctx.strokeRect(sx + 1.5, sy + 1.5, TILE - 3, TILE - 3);
+                    ctx.fillStyle = o.color || '#1e293b'; ctx.fillRect(sx, sy, TILE, TILE);
+                    ctx.strokeStyle = o.solid === false ? '#94a3b8' : currentTheme.accent; ctx.lineWidth = 3; ctx.strokeRect(sx + 1.5, sy + 1.5, TILE - 3, TILE - 3);
                 } else if (o.t === 'pad') {
-                    ctx.fillStyle = o.color || '#facc15';
-                    ctx.beginPath();
-                    ctx.roundRect(sx + 4, sy + TILE - 14, TILE - 8, 14, [8, 8, 0, 0]);
-                    ctx.fill();
-                    ctx.strokeStyle = '#fef08a';
-                    ctx.lineWidth = 2;
-                    ctx.stroke();
+                    ctx.fillStyle = o.color || '#facc15'; ctx.beginPath(); ctx.roundRect(sx + 4, sy + TILE - 14, TILE - 8, 14, [8, 8, 0, 0]); ctx.fill();
+                    ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2; ctx.stroke();
                 } else if (o.t === 'finish') {
-                    ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
-                    ctx.fillRect(sx, 0, 18, groundY);
-                    ctx.fillStyle = o.color || '#10b981';
-                    ctx.fillRect(sx + 4, 0, 6, groundY);
-                    ctx.font = '30px sans-serif';
-                    ctx.fillText('🏁', sx - 2, groundY - TILE);
+                    ctx.fillStyle = 'rgba(16,185,129,0.25)'; ctx.fillRect(sx, 0, 18, groundY);
+                    ctx.fillStyle = o.color || '#10b981'; ctx.fillRect(sx + 4, 0, 6, groundY);
+                    ctx.font = '30px sans-serif'; ctx.fillText('🏁', sx - 2, groundY - TILE);
                 } else if (o.t === 'color') {
-                    ctx.fillStyle = o.color || '#ec4899';
-                    ctx.globalAlpha = 0.35;
-                    ctx.fillRect(sx + 4, sy + 4, TILE - 8, TILE - 8);
-                    ctx.globalAlpha = 1;
-                    ctx.strokeStyle = o.color || '#ec4899';
-                    ctx.lineWidth = 2;
-                    ctx.strokeRect(sx + 4, sy + 4, TILE - 8, TILE - 8);
-                    ctx.font = '22px sans-serif';
-                    ctx.fillText('🎨', sx + 10, sy + 32);
+                    ctx.fillStyle = o.color || '#ec4899'; ctx.globalAlpha = 0.35; ctx.fillRect(sx + 4, sy + 4, TILE - 8, TILE - 8); ctx.globalAlpha = 1;
+                    ctx.strokeStyle = o.color || '#ec4899'; ctx.lineWidth = 2; ctx.strokeRect(sx + 4, sy + 4, TILE - 8, TILE - 8);
+                    ctx.font = '22px sans-serif'; ctx.fillText('🎨', sx + 10, sy + 32);
                 }
-
                 if (idx === selectedIdx) {
-                    ctx.save();
-                    ctx.strokeStyle = '#facc15';
-                    ctx.lineWidth = 3;
-                    ctx.setLineDash([6, 4]);
-                    ctx.strokeRect(sx - 2, sy - 2, TILE + 4, TILE + 4);
-                    ctx.restore();
+                    ctx.save(); ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.setLineDash([6, 4]); ctx.strokeRect(sx - 2, sy - 2, TILE + 4, TILE + 4); ctx.restore();
                 }
             });
         }
 
-        function drawGoose(screenX, screenY) {
-            ctx.save();
-            ctx.translate(screenX + goose.size / 2, screenY + goose.size / 2);
-            ctx.rotate(goose.rotation);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.roundRect(-20, -10, 36, 24, 10);
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.roundRect(4, -24, 12, 24, 6);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(12, -20, 8, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#0f172a';
-            ctx.beginPath();
-            ctx.arc(15, -21, 2, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#f97316';
-            ctx.beginPath();
-            ctx.moveTo(19, -22);
-            ctx.lineTo(30, -18);
-            ctx.lineTo(19, -15);
-            ctx.closePath();
-            ctx.fill();
-
+        function drawGoose(sx, sy) {
+            ctx.save(); ctx.translate(sx + goose.size / 2, sy + goose.size / 2); ctx.rotate(goose.rotation);
+            ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-20, -10, 36, 24, 10); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(4, -24, 12, 24, 6); ctx.fill();
+            ctx.beginPath(); ctx.arc(12, -20, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(15, -21, 2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.moveTo(19, -22); ctx.lineTo(30, -18); ctx.lineTo(19, -15); ctx.closePath(); ctx.fill();
             [-11, 8].forEach(wx => {
-                ctx.save();
-                ctx.translate(wx, 15);
-                ctx.rotate(wheelRot);
-                ctx.fillStyle = '#0f172a';
-                ctx.beginPath();
-                ctx.arc(0, 0, 8, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#facc15';
-                ctx.beginPath();
-                ctx.arc(0, 0, 4, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
+                ctx.save(); ctx.translate(wx, 15); ctx.rotate(wheelRot);
+                ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
             });
-
             ctx.restore();
         }
 
         function drawPlay() {
-            drawBackground(camX);
-            drawObjects(currentLevelObjects, camX);
-
-            particles.forEach(p => {
-                ctx.globalAlpha = Math.max(0, p.life / 0.3);
-                ctx.fillStyle = p.color;
-                ctx.beginPath();
-                ctx.arc(p.x - camX, p.y, p.r, 0, Math.PI * 2);
-                ctx.fill();
-            });
-            ctx.globalAlpha = 1;
-
-            drawGoose(goose.x - camX, goose.y);
+            drawBackground(camX); drawObjects(currentLevelObjects, camX);
+            particles.forEach(p => { ctx.globalAlpha = Math.max(0, p.life / 0.3); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x - camX, p.y, p.r, 0, Math.PI * 2); ctx.fill(); });
+            ctx.globalAlpha = 1; drawGoose(goose.x - camX, goose.y);
         }
 
         function drawEditor() {
             drawBackground(editorCamX);
-
-            ctx.strokeStyle = 'rgba(255,255,255,0.18)';
-            ctx.lineWidth = 1;
-            const firstCol = Math.floor(editorCamX / TILE);
-            const lastCol = firstCol + Math.ceil(canvas.width / TILE) + 1;
-            for (let col = firstCol; col <= lastCol; col++) {
-                const x = col * TILE - editorCamX;
-                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, groundY); ctx.stroke();
-            }
-
-            drawGoose(0 - editorCamX, groundY - goose.size);
-            drawObjects(customObjects, editorCamX, selectedObjIndex);
+            ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1;
+            const firstCol = Math.floor(editorCamX / TILE), lastCol = firstCol + Math.ceil(canvas.width / TILE) + 1;
+            for (let col = firstCol; col <= lastCol; col++) { const x = col * TILE - editorCamX; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, groundY); ctx.stroke(); }
+            drawGoose(0 - editorCamX, groundY - goose.size); drawObjects(customObjects, editorCamX, selectedObjIndex);
         }
 
-        window.onload = function () {
-            resizeCanvas();
-            drawBackground(0);
-        };
+        function initApp() { resizeCanvas(); drawBackground(0); }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+        else initApp();
     </script>
 </body>
 </html>
